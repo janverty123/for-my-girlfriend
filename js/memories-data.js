@@ -30,9 +30,19 @@ window.App = window.App || {};
         title: 'where it all started',
         photos: [],
         note: `
-          One little message. That's all it took.
+          Mahal,
 
-          I didn't know it yet, but that chat was the start of my favorite story. Somewhere between the replies and the "haha"s, you became the person I wanted to talk to first and last every day.
+          Alam ko alam mo na 'to. Ilang beses ko na rin 'tong naikwento sa'yo. Pero ngayong anniversary natin, parang gusto kong balikan ulit. Ang tagal na pala, no? Parang ibang buhay na nung mga araw na 'yun.
+
+          Pero 'yung pakiramdam ko nun, tandang-tanda ko pa. Hindi lang ako kinakabahan. Parang sasabog na 'yung dibdib ko. Alas siyete pa lang, nakatitig na ako sa chat natin. Type, bura, type ulit. Isang "hello" lang 'yun, pero pakiramdam ko 'yun na 'yung pinakamabigat na salitang naisulat ko sa buong buhay ko.
+
+          Ang totoo, hindi ko na kayang hindi sabihin. Araw-araw kitang nakikita sa classroom, tapos biglang parang iniiwasan mo na ako. Doon ako natakot. Hindi sa pwede mo akong i-reject. Mas natakot ako na baka lumipas 'yung pagkakataon at habambuhay kong iisipin kung ano sana kung nagsalita lang ako. Kaya kahit nanginginig 'yung kamay ko, pinindot ko.
+
+          Tapos sabi mo, "first of all i like you rin." Hindi ko alam kung paano ko ipapaliwanag 'yung naramdaman ko. Parang biglang tumahimik 'yung buong mundo, tapos ikaw lang 'yung naririnig ko. Hindi ko alam na nilalagnat ka pala nun. Hindi ko rin alam na matagal mo na pala akong gusto.
+
+          Ikaw ang una kong pinagconfessan. Ikaw ang una kong totoong kachat. At hanggang ngayon, ikaw pa rin ang pinakamagandang desisyon na ginawa ko. Salamat sa Diyos at naglakas-loob ako na mag-"hello."
+
+          Mahal na mahal kita.
         `,
       },
       {

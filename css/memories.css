@@ -169,6 +169,18 @@ body.mem { min-height: 100vh; }
   border: 3px solid var(--g800); border-radius: 22px; box-shadow: 6px 7px 0 var(--g800);
 }
 .paper p { margin: 0 0 33px; font-size: 17px; line-height: 33px; color: #3c5a44; }
+/* calendar tag on the letter's top-right corner */
+.cal {
+  position: absolute; top: -20px; right: -10px; z-index: 2;
+  width: 72px; display: flex; flex-direction: column; align-items: center; overflow: hidden;
+  background: #fff; border: 2.5px solid var(--g800); border-radius: 12px; box-shadow: 3px 3px 0 var(--g800);
+  transform: rotate(5deg);
+}
+.cal .mo { align-self: stretch; text-align: center; background: var(--pink-deep); color: #fff; font: 800 13px/1 Nunito, sans-serif; letter-spacing: .14em; text-transform: uppercase; padding: 5px 0 4px; border-bottom: 2.5px solid var(--g800); }
+.cal .dy { font-family: 'Chewy', cursive; font-size: 34px; line-height: 1; color: var(--g700); padding-top: 4px; }
+.cal .yr { font-weight: 800; font-size: 11px; color: var(--g600); padding-bottom: 6px; }
+.paper.has-cal { margin-top: 34px; }
+.paper.has-cal > p:first-of-type { padding-right: 66px; }
 .paper p:last-child { margin-bottom: 0; }
 .stop-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 

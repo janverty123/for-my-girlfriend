@@ -14,7 +14,13 @@
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const paras = text => text.trim().split(/\n\s*\n/).map(p => p.trim().replace(/\s*\n\s*/g, ' '));
-  const fmtDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'the very beginning';
+  // little calendar tag pinned to the top-right of a letter: month on top, big day, year below
+  const calTag = d => {
+    if (!d) return '';
+    const dt = new Date(d + 'T00:00:00');
+    return `<span class="cal" aria-label="${dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}">
+      <span class="mo">${dt.toLocaleDateString('en-US', { month: 'short' })}</span><span class="dy">${dt.getDate()}</span><span class="yr">${dt.getFullYear()}</span></span>`;
+  };
   const shortDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'the beginning';
   const tilt = () => `--r:${rand(-3.5, 3.5).toFixed(1)}deg`;
   const store = {
@@ -255,9 +261,8 @@
       <article class="fade-in">
         <div class="stop-head"><a class="chip-btn" href="#path">← our path</a><span class="stop-count">${i + 1} / ${stops.length}</span></div>
         <h1 class="title-big">${esc(s.title)}</h1>
-        <span class="postmark-date">${fmtDate(s.date)}</span>
         ${s.photos.length ? photoGrid(s.photos, 'stop') : ''}
-        <div class="paper">${paras(s.note).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+        <div class="paper${s.date ? ' has-cal' : ''}">${calTag(s.date)}${paras(s.note).map(p => `<p>${esc(p)}</p>`).join('')}</div>
         <nav class="stop-nav">
           ${prev ? `<a class="chip-btn" href="${prev.letter ? '#letter' : '#stop/' + prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}
           ${next ? `<a class="chip-btn pink" href="${next.letter ? '#letter' : '#stop/' + next.id}">${esc(next.title)} →</a>` : ''}

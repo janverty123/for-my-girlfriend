@@ -52,35 +52,154 @@
   // always shown in date order (no date = the very start), so new moments can be added anywhere in the list
   const stops = [...data.stops].sort((a, b) => (a.date || '0') < (b.date || '0') ? -1 : (a.date || '0') > (b.date || '0') ? 1 : 0);
 
+  /* ---------- the path: a winding trail with Elesse walking it ---------- */
+  // Elesse as a little character: dark hair, rosy cheeks, green dress (like prom night)
+  const HERO_SVG = `
+    <svg viewBox="0 0 60 80" aria-hidden="true">
+      <ellipse cx="30" cy="77" rx="14" ry="3.5" fill="#143d24" opacity=".22"/>
+      <path d="M12 22c0-12 8-18 18-18s18 6 18 18v20c0 4-3 6-6 6H18c-3 0-6-2-6-6z" fill="#2b1d16" stroke="#143d24" stroke-width="2"/>
+      <g stroke="#143d24" stroke-width="2" stroke-linecap="round"><path d="M25 66v8"/><path d="M35 66v8"/></g>
+      <path d="M22 74h5M33 74h5" stroke="#1c5631" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M21 42h18l9 25c1 2-1 3-3 3H15c-2 0-4-1-3-3z" fill="#84d68f" stroke="#1c5631" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M16 62q14 5 28 0" fill="none" stroke="#1c5631" stroke-width="1.6" opacity=".5"/>
+      <circle cx="19" cy="45" r="5" fill="#aee6a6" stroke="#1c5631" stroke-width="2"/><circle cx="41" cy="45" r="5" fill="#aee6a6" stroke="#1c5631" stroke-width="2"/>
+      <circle cx="30" cy="24" r="14" fill="#ffe0c7" stroke="#143d24" stroke-width="2"/>
+      <path d="M15 24c0-10 6-15 15-15s15 5 15 15c-4-1-8-4-10-8-3 4-10 7-20 8z" fill="#2b1d16"/>
+      <ellipse cx="24.5" cy="27" rx="1.9" ry="2.4" fill="#143d24"/><ellipse cx="35.5" cy="27" rx="1.9" ry="2.4" fill="#143d24"/>
+      <circle cx="25.2" cy="26.2" r=".7" fill="#fff"/><circle cx="36.2" cy="26.2" r=".7" fill="#fff"/>
+      <ellipse cx="21" cy="31" rx="2.6" ry="1.5" fill="#f5a3b7"/><ellipse cx="39" cy="31" rx="2.6" ry="1.5" fill="#f5a3b7"/>
+      <path d="M27.5 32q2.5 2 5 0" fill="none" stroke="#143d24" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M38 10c2-3 6-3 7 0-1 3-5 4-7 0z" fill="#f5a3b7" stroke="#143d24" stroke-width="1.4"/>
+    </svg>`;
+  const TREE = `<svg viewBox="0 0 60 70"><rect x="26" y="44" width="8" height="22" rx="3" fill="#9a7244" stroke="#1c5631" stroke-width="2.5"/><g fill="#58c06a" stroke="#1c5631" stroke-width="2.5"><circle cx="30" cy="26" r="18"/><circle cx="16" cy="38" r="12"/><circle cx="44" cy="38" r="12"/></g><g fill="#84d68f"><circle cx="24" cy="20" r="5"/><circle cx="40" cy="34" r="3"/></g></svg>`;
+  const BUSH = `<svg viewBox="0 0 60 36"><g fill="#84d68f" stroke="#1c5631" stroke-width="2.5"><circle cx="18" cy="22" r="12"/><circle cx="42" cy="22" r="12"/><circle cx="30" cy="15" r="13"/></g><g fill="#f5a3b7"><circle cx="22" cy="14" r="2.5"/><circle cx="38" cy="20" r="2.5"/><circle cx="28" cy="25" r="2"/></g></svg>`;
+  const FLOWERS = `<svg viewBox="0 0 60 40"><use href="#daisy" x="2" y="14" width="20" height="20"/><use href="#daisy" x="22" y="4" width="18" height="18"/><use href="#daisy" x="40" y="16" width="16" height="16"/></svg>`;
+  const POND = `<svg viewBox="0 0 120 60"><ellipse cx="60" cy="32" rx="56" ry="24" fill="#8fdcc0" stroke="#1c5631" stroke-width="2.5"/><path d="M30 30h14M70 40h18" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/><path d="M50 28l16-3a16 7 0 1 1 0 6z" fill="#58c06a" stroke="#1c5631" stroke-width="2"/></svg>`;
+  const sticker = id => `<svg viewBox="0 0 100 100"><use href="#${id}" filter="url(#die)"/></svg>`;
+  const DECOS = [
+    { html: TREE, w: 70, h: 82, sway: 1 }, { html: sticker('st-mushroom'), w: 50, h: 50 }, { html: FLOWERS, w: 64, h: 42 },
+    { html: BUSH, w: 66, h: 40 }, { html: sticker('st-snail'), w: 52, h: 52 }, { html: TREE, w: 60, h: 70, sway: 1 },
+    { html: POND, w: 120, h: 60 }, { html: sticker('st-clover'), w: 44, h: 44 }, { html: sticker('st-turtle'), w: 54, h: 54 },
+    { html: FLOWERS, w: 56, h: 38 }, { html: sticker('st-cactus'), w: 46, h: 46 }, { html: BUSH, w: 56, h: 34 },
+    { html: sticker('st-star'), w: 40, h: 40 }, { html: TREE, w: 66, h: 78, sway: 1 }, { html: sticker('st-pear'), w: 44, h: 44 },
+  ];
+  // smooth curve through points (Catmull-Rom to cubic Bezier)
+  const smooth = p => {
+    let d = `M${p[0].x},${p[0].y}`;
+    for (let i = 0; i < p.length - 1; i++) {
+      const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+      d += ` C${(p1.x + (p2.x - p0.x) / 6).toFixed(1)},${(p1.y + (p2.y - p0.y) / 6).toFixed(1)} ${(p2.x - (p3.x - p1.x) / 6).toFixed(1)},${(p2.y - (p3.y - p1.y) / 6).toFixed(1)} ${p2.x},${p2.y}`;
+    }
+    return d;
+  };
+  const hrefOf = s => s.letter ? '#letter' : '#stop/' + s.id;
+
   function renderPath() {
     const done = stops.filter(s => visited.has(s.id)).length;
     view.innerHTML = `
       <div class="fade-in">
         <h1 class="title-big">our little path</h1>
-        <p class="sub">from our first chat to your birthday · tap a lily pad 🐸</p>
+        <p class="sub">tap a date and watch yourself walk there 🐸</p>
         <div class="progress"><span>${done} / ${stops.length} visited</span><span class="bar"><i style="width:${done / stops.length * 100}%"></i></span></div>
-        <ol class="path">
-          ${stops.map(s => `
-            <li><a class="stop ${s.size}${visited.has(s.id) ? ' visited' : ''}" href="${s.letter ? '#letter' : '#stop/' + s.id}" data-id="${s.id}">
-              <span class="pad">${esc(s.icon)}</span>
-              <span class="label"><b>${esc(s.title)}</b><small>${shortDate(s.date)}</small></span>
-            </a></li>`).join('')}
-        </ol>
+        <div class="map" id="map"></div>
       </div>`;
-    // the frog sits on the last stop she opened
-    const last = store.get('lastStop', null);
-    const pad = last && view.querySelector(`[data-id="${last}"] .pad`);
-    if (pad) {
-      const path = view.querySelector('.path');
-      const f = document.createElement('div');
-      f.className = 'path-frog';
-      f.innerHTML = '<svg viewBox="0 0 100 100"><use href="#st-frog" filter="url(#die)"/></svg>';
-      path.appendChild(f);
-      const pr = path.getBoundingClientRect(), r = pad.getBoundingClientRect();
-      f.style.left = (r.left - pr.left + r.width / 2 - 23) + 'px';
-      f.style.top = (r.top - pr.top - 34) + 'px';
-    }
+    buildMap($('#map'));
   }
+
+  function buildMap(map) {
+    const W = map.clientWidth, mobile = W < 560;
+    const gap = mobile ? 150 : 175, top = 120, n = stops.length;
+    const A = Math.min(W * (mobile ? .3 : .33), 240);
+    const WOB = [1, .5, .95, .3, .8, .62, 1, .4, .88, .55];
+    const pts = stops.map((s, i) => ({ x: Math.round(W / 2 + Math.sin(i * 1.3 + .5) * A * WOB[i % WOB.length]), y: top + i * gap }));
+    const H = pts[n - 1].y + 140;
+    map.style.height = H + 'px';
+    const trailPts = [{ x: Math.round(W / 2 - A * .5), y: 20 }, ...pts, { x: pts[n - 1].x, y: H - 10 }];
+    const d = smooth(trailPts);
+
+    // decorations sit in the gaps, on the side away from the trail
+    let deco = '';
+    for (let i = 0; i < n - 1; i++) {
+      const mx = (pts[i].x + pts[i + 1].x) / 2, my = (pts[i].y + pts[i + 1].y) / 2;
+      const D = DECOS[i % DECOS.length], s = mobile ? .8 : 1;
+      const x = mx > W / 2 ? Math.max(D.w * s / 2 + 4, W * .14) : Math.min(W - D.w * s / 2 - 4, W * .86);
+      deco += `<div class="deco${D.sway ? ' sway' : ''}" style="left:${x}px;top:${my}px;width:${D.w * s}px;height:${D.h * s}px;--r:${((i * 37) % 14) - 7}deg">${D.html}</div>`;
+    }
+
+    map.innerHTML = `
+      <svg class="trail" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+        <path d="${d}" fill="none" stroke="#1c5631" stroke-width="${mobile ? 40 : 46}" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="trail" d="${d}" fill="none" stroke="#f6e7b9" stroke-width="${mobile ? 33 : 39}" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${d}" fill="none" stroke="#e2cb8a" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 22"/>
+      </svg>
+      ${deco}
+      <div class="sign" style="left:${Math.min(W - 80, trailPts[0].x + 100)}px;top:34px">our story starts here ✿</div>
+      ${stops.map((s, i) => `
+        <a class="stop ${s.size} ${pts[i].x >= W / 2 ? 'lbl-left' : 'lbl-right'}${visited.has(s.id) ? ' visited' : ''}" href="${hrefOf(s)}" data-i="${i}" style="left:${pts[i].x}px;top:${pts[i].y}px">
+          <span class="pad">${esc(s.icon)}</span>
+          <span class="label"><b>${esc(s.title)}</b><small>${shortDate(s.date)}</small></span>
+        </a>`).join('')}
+      <div class="hero" id="hero"><span class="name">${esc(cfg.name)}</span><div class="flip">${HERO_SVG}</div></div>`;
+
+    // where each stop sits along the trail
+    const trail = map.querySelector('#trail'), total = trail.getTotalLength();
+    const lens = []; let L = 0;
+    for (const p of pts) {
+      let best = L, bd = Infinity;
+      for (let l = L; l <= total; l += 3) {
+        const q = trail.getPointAtLength(l), dd = (q.x - p.x) ** 2 + (q.y - p.y) ** 2;
+        if (dd < bd) { bd = dd; best = l; } else if (dd > bd + 4e4) break;
+      }
+      lens.push(best); L = best;
+    }
+
+    const hero = map.querySelector('#hero');
+    const lastI = stops.findIndex(s => s.id === store.get('lastStop', null));
+    let heroLen = lastI >= 0 ? lens[lastI] : 0, lastX = null;
+    const place = len => {
+      const p = trail.getPointAtLength(len);
+      if (lastX != null && Math.abs(p.x - lastX) > .3) hero.classList.toggle('face-left', p.x < lastX);
+      lastX = p.x;
+      hero.style.left = p.x + 'px'; hero.style.top = p.y + 'px';
+      return p;
+    };
+    // keep Elesse in the middle of the screen
+    const centerOn = p => scrollTo(0, map.getBoundingClientRect().top + scrollY + p.y - innerHeight / 2);
+    const startP = place(heroLen);
+    if (lastI >= 0) centerOn(startP); else scrollTo(0, 0);
+
+    let busy = false;
+    map.addEventListener('click', e => {
+      const a = e.target.closest('.stop');
+      if (!a) return;
+      e.preventDefault();
+      if (busy) return;
+      const i = +a.dataset.i, to = lens[i], from = heroLen;
+      const arrive = () => {
+        heroLen = to; busy = false; map.classList.remove('busy');
+        hero.classList.remove('walking');
+        App.utils.again(hero, 'hop', 550);
+        const r = a.querySelector('.pad').getBoundingClientRect();
+        burst(r.left + r.width / 2, r.top + r.height / 2, 12, 90);
+        setTimeout(() => { location.hash = hrefOf(stops[i]); }, 600);
+      };
+      if (reduce || Math.abs(to - from) < 2) { centerOn(place(to)); return arrive(); }
+      busy = true; map.classList.add('busy'); hero.classList.add('walking');
+      const dur = Math.min(3600, Math.max(700, Math.abs(to - from) * 1.5)), t0 = performance.now();
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur), ease = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+        centerOn(place(from + (to - from) * ease));
+        if (k < 1) requestAnimationFrame(step); else arrive();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  let resizeT, lastW = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === lastW) return; // ignore phone address-bar height changes
+    lastW = innerWidth;
+    clearTimeout(resizeT); resizeT = setTimeout(() => { if ($('#map')) buildMap($('#map')); }, 250);
+  });
 
   function photoGrid(photos, group) {
     return `<div class="polaroids">${photos.map((p, i) => `
@@ -228,7 +347,7 @@
     else if (name === 'letter') renderLetter();
     else renderPath();
     $$('.drawer a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === (name === 'stop' ? 'path' : name)));
-    scrollTo(0, 0);
+    if (name === 'stop' || name === 'gallery' || name === 'letter') scrollTo(0, 0); // the path scrolls to Elesse itself
     view.focus({ preventScroll: true });
   }
   addEventListener('hashchange', route);

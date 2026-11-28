@@ -1,0 +1,8 @@
+/* Focus rings and reduced-motion. Loaded last so focus styles win ties (e.g. border-radius on round buttons). */
+
+:focus-visible { outline: 3px dashed var(--pink-deep); outline-offset: 4px; border-radius: 8px; }
+.write input:focus-visible { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+}

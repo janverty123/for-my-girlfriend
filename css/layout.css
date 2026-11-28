@@ -1,0 +1,43 @@
+/* Page column, and the stage that holds the letter "set" with its paper backs. */
+
+/* ---------- page ---------- */
+.page {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+.page > * { pointer-events: auto; }
+.page > header, .page > .ribbons { pointer-events: none; }
+header > *, .ribbon { pointer-events: auto; }
+
+/* ---------- the letter set ---------- */
+.stage {
+  position: relative;
+  width: min(940px, calc(100% - 32px));
+  margin: clamp(22px, 4vh, 40px) auto clamp(40px, 6vh, 64px);
+  perspective: 1400px;
+}
+.paper-back {
+  position: absolute; inset: 0;
+  border-radius: 34px;
+  border: 3px solid var(--g800);
+  will-change: transform;
+}
+.paper-back.one { background: var(--pink-soft); transform: rotate(-2.6deg); }
+.paper-back.two { background: var(--g300); transform: rotate(1.8deg); }
+
+.set {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  background: var(--cream);
+  border: 3px solid var(--g800);
+  border-radius: 34px;
+  box-shadow: 8px 10px 0 var(--g800), 0 40px 80px -30px rgba(20, 61, 36, .5);
+  transform-style: preserve-3d;
+  will-change: transform;
+}

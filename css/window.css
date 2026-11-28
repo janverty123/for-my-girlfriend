@@ -1,0 +1,102 @@
+/* Left half of the letter: arched window, pond scene, window sill, the frog and its speech bubble. */
+
+/* left: arched window */
+.window-side {
+  padding: 22px;
+  border-right: 3px dashed var(--g300);
+  display: flex;
+  flex-direction: column;
+}
+.window {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  border-radius: 999px 999px 26px 26px;
+  border: 3px solid var(--g800);
+  box-shadow: inset 0 0 0 8px var(--g500), inset 0 0 0 11px var(--g800);
+  overflow: hidden;
+  background: #dcf5d2;
+  isolation: isolate;
+}
+.window > svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
+.window .glare {
+  position: absolute; top: 10%; left: 14%;
+  width: 24%; height: 40%;
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(255,255,255,.6), rgba(255,255,255,0) 70%);
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+.sill {
+  position: relative;
+  height: 22px;
+  margin: -6px -10px 0;
+  border: 3px solid var(--g800);
+  border-radius: 10px;
+  background: var(--g500);
+  box-shadow: 0 5px 0 var(--g800);
+  z-index: 2;
+}
+.sill .plant {
+  position: absolute;
+  bottom: 16px;
+  transform-origin: 50% 100%;
+  transition: transform .5s var(--spring);
+}
+.sill .plant:hover { transform: rotate(-8deg) scale(1.12); }
+.sill .plant.p1 { left: 8px; width: 58px; }
+.sill .plant.p2 { right: 10px; width: 50px; }
+.sill .plant svg { width: 100%; display: block; overflow: visible; }
+
+.frog { cursor: var(--cursor); }
+.frog .bodyall { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite; }
+.frog .eyes { transform-box: fill-box; transform-origin: center; animation: blink 5.5s infinite; }
+.frog .hand { transform-box: fill-box; transform-origin: center; transition: transform .55s var(--spring); }
+.frog .sprout { transform-box: fill-box; transform-origin: 30% 100%; animation: sway 3s ease-in-out infinite; }
+.frog .blush { transform-box: fill-box; transform-origin: center; transition: transform .4s var(--spring); }
+.frog .mouth-o { opacity: 0; transition: opacity .2s; }
+.frog .love { opacity: 0; transform: translateY(16px) scale(.3); transform-box: fill-box; transform-origin: center; transition: opacity .3s, transform .6s var(--spring); }
+.frog.shy .hand.l { transform: translate(8px, -110px) rotate(-12deg); }
+.frog.shy .hand.r { transform: translate(-8px, -110px) rotate(12deg); }
+.frog.shy.peek .hand.r { transform: translate(-4px, -64px) rotate(34deg); }
+.frog.shy .blush, .frog.happy .blush { transform: scale(1.4); }
+.frog.happy .mouth-o { opacity: 1; }
+.frog.happy .mouth { opacity: 0; }
+.frog.happy .love { opacity: 1; transform: translateY(0) scale(1); }
+.frog .jumper { transform-box: fill-box; transform-origin: 50% 100%; }
+.frog.hop .jumper { animation: bigHop .9s var(--out); }
+.frog.no .jumper { animation: headShake .6s ease-in-out; }
+
+.ff { animation: glow var(--g, 3s) ease-in-out infinite, floaty var(--d, 9s) ease-in-out infinite; transform-box: fill-box; }
+.reed { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 4.5s ease-in-out infinite; }
+.reed.b { animation-delay: -1.7s; animation-duration: 5.5s; }
+.cloud-drift { animation: cloudX 26s linear infinite; }
+.cloud-drift.b { animation-duration: 38s; animation-delay: -18s; }
+.padbob { transform-box: fill-box; transform-origin: center; animation: bob 5s ease-in-out infinite; }
+.ripple { fill: none; stroke: #fff; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ring 4s ease-out infinite; opacity: 0; }
+
+.speech {
+  position: absolute;
+  left: 50%; top: 18%;
+  transform: translate(-50%, 10px) scale(.6) rotate(-4deg);
+  background: #fff;
+  border: 3px solid var(--g800);
+  border-radius: 18px;
+  padding: 4px 14px 6px;
+  font-family: 'Chewy', cursive;
+  font-size: 22px;
+  color: var(--g700);
+  box-shadow: 3px 3px 0 var(--g800);
+  opacity: 0;
+  transition: opacity .25s, transform .45s var(--spring);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 3;
+}
+.speech::after {
+  content: ''; position: absolute; left: 50%; bottom: -10px;
+  width: 14px; height: 14px; background: #fff;
+  border-right: 3px solid var(--g800); border-bottom: 3px solid var(--g800);
+  transform: translateX(-50%) rotate(45deg);
+}
+.speech.show { opacity: 1; transform: translate(-50%, 0) scale(1) rotate(-4deg); }

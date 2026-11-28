@@ -1,0 +1,48 @@
+/* Top pill and the bouncy "for my favorite person" headline. */
+
+header {
+  text-align: center;
+  padding: clamp(28px, 6vh, 56px) 16px 0;
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff;
+  border: 2.5px solid var(--g800);
+  border-radius: 999px;
+  padding: 6px 14px 6px 8px;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--g800);
+  box-shadow: 3px 3px 0 var(--g800);
+  transition: transform .3s var(--spring), box-shadow .3s;
+}
+.pill:hover { transform: translate(-2px, -2px) rotate(-2deg); box-shadow: 5px 5px 0 var(--g800); }
+.pill .live { width: 22px; height: 22px; border-radius: 50%; background: var(--g200); display: grid; place-items: center; }
+.pill .live svg { width: 14px; height: 14px; animation: beat 1.3s ease-in-out infinite; }
+
+h1.headline {
+  margin: 14px 0 0;
+  font-family: 'Chewy', cursive;
+  font-weight: 400;
+  font-size: clamp(42px, 8.5vw, 92px);
+  line-height: .95;
+  color: var(--g600);
+  letter-spacing: .01em;
+  -webkit-text-stroke: 2px var(--g800);
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 var(--g800);
+  user-select: none;
+}
+.headline .word { display: inline-block; white-space: nowrap; }
+.headline .ch {
+  display: inline-block;
+  animation: wave 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.12s);
+  transition: color .3s;
+}
+.headline .ch.jump { animation: jump .7s var(--spring); }
+.headline .ch:nth-child(4n+2) { color: var(--g400); }
+.headline .ch:nth-child(5n+3) { color: var(--g500); }
+.headline .accent { color: var(--pink) !important; }

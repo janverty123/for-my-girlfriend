@@ -76,7 +76,7 @@ body.mem { min-height: 100vh; }
 .progress .bar { width: 150px; height: 12px; border: 2.5px solid var(--g800); border-radius: 99px; background: #fff; overflow: hidden; }
 .progress .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--g500), var(--pink)); transition: width .6s var(--out); }
 
-.map { position: relative; width: 100%; margin-top: 10px; }
+.map { position: relative; width: 100%; margin-top: 40px; }
 .map > svg.trail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .map .deco { position: absolute; pointer-events: none; transform: translate(-50%, -50%) rotate(var(--r, 0deg)); }
 .map .deco svg { width: 100%; height: 100%; display: block; overflow: visible; }
@@ -121,11 +121,17 @@ body.mem { min-height: 100vh; }
 .map.busy .stop { pointer-events: none; }
 
 /* Elesse, the explorer */
-.hero { position: absolute; z-index: 5; width: 62px; height: 82px; margin: -88px 0 0 -31px; pointer-events: none; }
+.hero { position: absolute; z-index: 5; width: 68px; height: 98px; margin: -100px 0 0 -34px; pointer-events: none; }
 .hero .flip { width: 100%; height: 100%; transition: transform .2s; }
 .hero.face-left .flip { transform: scaleX(-1); }
 .hero svg { width: 100%; height: 100%; display: block; overflow: visible; transform-origin: 50% 100%; animation: heroIdle 2.4s ease-in-out infinite; }
-.hero.walking svg { animation: heroWalk .3s ease-in-out infinite alternate; }
+.hero.walking svg { animation: heroBob .34s ease-in-out infinite alternate; }
+.hero .leg, .hero .arm { transform-box: fill-box; transform-origin: 50% 0; }
+.hero .hair-back { transform-box: fill-box; transform-origin: 50% 0; }
+.hero.walking .leg.l, .hero.walking .arm.r { animation: swingA .34s ease-in-out infinite alternate; }
+.hero.walking .leg.r, .hero.walking .arm.l { animation: swingB .34s ease-in-out infinite alternate; }
+.hero.walking .hair-back { animation: hairSway .34s ease-in-out infinite alternate; }
+.hero .eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.8s infinite; }
 .hero.hop svg { animation: heroHop .55s var(--spring); }
 .hero .name {
   position: absolute; z-index: 2; left: 50%; top: -22px; transform: translateX(-50%);
@@ -133,7 +139,10 @@ body.mem { min-height: 100vh; }
   border: 2px solid var(--g800); border-radius: 99px; padding: 0 8px 1px; white-space: nowrap;
 }
 @keyframes heroIdle { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.02, .98); } }
-@keyframes heroWalk { from { transform: translateY(0) rotate(-5deg); } to { transform: translateY(-7px) rotate(5deg); } }
+@keyframes heroBob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes swingA { from { transform: rotate(22deg); } to { transform: rotate(-22deg); } }
+@keyframes swingB { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes hairSway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
 @keyframes heroHop { 0% { transform: none; } 40% { transform: translateY(-22px) scale(.95, 1.08); } 75% { transform: translateY(2px) scale(1.06, .94); } 100% { transform: none; } }
 
 /* ---------- a stop's page ---------- */
@@ -241,7 +250,7 @@ body.mem { min-height: 100vh; }
   .brand { font-size: 20px; }
   .stop { --pw: 62px; } .stop.small { --pw: 48px; } .stop.finale { --pw: 76px; }
   .stop .label { max-width: 128px; padding: 5px 9px 6px; }
-  .hero { width: 52px; height: 70px; margin: -76px 0 0 -26px; }
+  .hero { width: 60px; height: 86px; margin: -88px 0 0 -30px; }
   .stop .label b { font-size: 16px; }
   .stop.small .pad { width: 48px; height: 48px; font-size: 19px; }
   .stop .pad { width: 62px; height: 62px; }

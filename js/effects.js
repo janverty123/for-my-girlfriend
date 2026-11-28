@@ -82,7 +82,7 @@
 
   /* ---------- click on the blanket → heart pop ---------- */
   addEventListener('pointerdown', e => {
-    if (e.target.closest('.set, .sticker, header .pill, .headline')) return;
+    if (e.target.closest('a, button, input, .set, .sticker, header, .headline, .topbar, .drawer, .paper, .polaroid, .gallery, .lightbox, .map, .envelope')) return;
     burst(e.clientX, e.clientY, 10, 90);
     const ring = document.createElement('div');
     ring.className = 'pop-ring';

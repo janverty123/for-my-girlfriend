@@ -61,21 +61,41 @@
   /* ---------- the path: a winding trail with Elesse walking it ---------- */
   // Elesse as a little character: dark hair, rosy cheeks, green dress (like prom night)
   const HERO_SVG = `
-    <svg viewBox="0 0 60 80" aria-hidden="true">
-      <ellipse cx="30" cy="77" rx="14" ry="3.5" fill="#143d24" opacity=".22"/>
-      <path d="M12 22c0-12 8-18 18-18s18 6 18 18v20c0 4-3 6-6 6H18c-3 0-6-2-6-6z" fill="#2b1d16" stroke="#143d24" stroke-width="2"/>
-      <g stroke="#143d24" stroke-width="2" stroke-linecap="round"><path d="M25 66v8"/><path d="M35 66v8"/></g>
-      <path d="M22 74h5M33 74h5" stroke="#1c5631" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M21 42h18l9 25c1 2-1 3-3 3H15c-2 0-4-1-3-3z" fill="#84d68f" stroke="#1c5631" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M16 62q14 5 28 0" fill="none" stroke="#1c5631" stroke-width="1.6" opacity=".5"/>
-      <circle cx="19" cy="45" r="5" fill="#aee6a6" stroke="#1c5631" stroke-width="2"/><circle cx="41" cy="45" r="5" fill="#aee6a6" stroke="#1c5631" stroke-width="2"/>
-      <circle cx="30" cy="24" r="14" fill="#ffe0c7" stroke="#143d24" stroke-width="2"/>
-      <path d="M15 24c0-10 6-15 15-15s15 5 15 15c-4-1-8-4-10-8-3 4-10 7-20 8z" fill="#2b1d16"/>
-      <ellipse cx="24.5" cy="27" rx="1.9" ry="2.4" fill="#143d24"/><ellipse cx="35.5" cy="27" rx="1.9" ry="2.4" fill="#143d24"/>
-      <circle cx="25.2" cy="26.2" r=".7" fill="#fff"/><circle cx="36.2" cy="26.2" r=".7" fill="#fff"/>
-      <ellipse cx="21" cy="31" rx="2.6" ry="1.5" fill="#f5a3b7"/><ellipse cx="39" cy="31" rx="2.6" ry="1.5" fill="#f5a3b7"/>
-      <path d="M27.5 32q2.5 2 5 0" fill="none" stroke="#143d24" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M38 10c2-3 6-3 7 0-1 3-5 4-7 0z" fill="#f5a3b7" stroke="#143d24" stroke-width="1.4"/>
+    <svg viewBox="0 0 60 86" aria-hidden="true">
+      <ellipse class="shadow" cx="30" cy="82" rx="13" ry="3.2" fill="#143d24" opacity=".2"/>
+      <g class="body">
+        <!-- back hair: dark brown, shoulder length, soft waves -->
+        <path class="hair-back" d="M14.5 27c-1-13 6-20.5 15.5-20.5S46.5 14 45.5 27c.6 6 .4 12-1.4 16.5-1 2.4-3 3.2-4.6 2.2l-1.6-3.6-1.4 4.6c-2.2.8-4.5 1-6.5 1s-4.3-.2-6.5-1l-1.4-4.6-1.6 3.6c-1.6 1-3.6.2-4.6-2.2-1.8-4.5-2-10.5-1.4-16.5z" fill="#3b2419" stroke="#1f120b" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- legs (swing when walking) -->
+        <g class="leg l"><rect x="24.2" y="64" width="4.2" height="13" rx="2" fill="#f4d3bd" stroke="#6b4a3a" stroke-width="1.2"/><ellipse cx="25.8" cy="78.2" rx="3.6" ry="2.1" fill="#2f5e3a" stroke="#143d24" stroke-width="1.1"/></g>
+        <g class="leg r"><rect x="31.6" y="64" width="4.2" height="13" rx="2" fill="#f4d3bd" stroke="#6b4a3a" stroke-width="1.2"/><ellipse cx="34.2" cy="78.2" rx="3.6" ry="2.1" fill="#2f5e3a" stroke="#143d24" stroke-width="1.1"/></g>
+        <!-- arms -->
+        <g class="arm l"><path d="M19.5 45.5c-2.6 3.5-3.6 7.4-3.4 11" fill="none" stroke="#f4d3bd" stroke-width="3.6" stroke-linecap="round"/><circle cx="16.2" cy="57" r="2.1" fill="#f4d3bd" stroke="#6b4a3a" stroke-width="1"/></g>
+        <g class="arm r"><path d="M40.5 45.5c2.6 3.5 3.6 7.4 3.4 11" fill="none" stroke="#f4d3bd" stroke-width="3.6" stroke-linecap="round"/><circle cx="43.8" cy="57" r="2.1" fill="#f4d3bd" stroke="#6b4a3a" stroke-width="1"/></g>
+        <!-- sage-green prom gown with sparkles -->
+        <path d="M23 46.5h14l9.5 18.5c1.2 2.6-.6 4.6-3.4 4.6H16.9c-2.8 0-4.6-2-3.4-4.6z" fill="#a9d4a0" stroke="#3f7a49" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M17 60q6.5 3.4 13 0t13 0" fill="none" stroke="#3f7a49" stroke-width="1" opacity=".45"/>
+        <g fill="#fff" opacity=".9"><circle cx="22" cy="56" r=".8"/><circle cx="29" cy="52" r=".7"/><circle cx="36" cy="57" r=".8"/><circle cx="26" cy="63" r=".7"/><circle cx="39" cy="64" r=".7"/><circle cx="32" cy="66" r=".6"/></g>
+        <rect x="23.2" y="40" width="13.6" height="8.4" rx="3" fill="#b8dcb0" stroke="#3f7a49" stroke-width="1.5"/>
+        <path d="M23.5 47.2h13" stroke="#3f7a49" stroke-width="1.4"/>
+        <circle cx="21" cy="43" r="4.6" fill="#c6e4be" stroke="#3f7a49" stroke-width="1.4"/><circle cx="39" cy="43" r="4.6" fill="#c6e4be" stroke="#3f7a49" stroke-width="1.4"/>
+        <rect x="27.6" y="35.5" width="4.8" height="5" fill="#f4d3bd"/>
+        <circle cx="30" cy="40.6" r=".9" fill="#fff6c8" stroke="#c9a94a" stroke-width=".5"/>
+        <!-- face -->
+        <circle cx="30" cy="25" r="12.8" fill="#f6d8c4" stroke="#6b4a3a" stroke-width="1.5"/>
+        <g class="eyes">
+          <ellipse cx="25" cy="27" rx="1.9" ry="2.4" fill="#3a2316"/><ellipse cx="35" cy="27" rx="1.9" ry="2.4" fill="#3a2316"/>
+          <circle cx="25.7" cy="26.1" r=".75" fill="#fff"/><circle cx="35.7" cy="26.1" r=".75" fill="#fff"/>
+          <path d="M22.7 24.8l-1.1-.8M37.3 24.8l1.1-.8" stroke="#3a2316" stroke-width=".9" stroke-linecap="round"/>
+        </g>
+        <path d="M23.5 23.2q1.6-1 3.2-.3M33.3 22.9q1.6-.7 3.2.3" fill="none" stroke="#3b2419" stroke-width=".9" stroke-linecap="round"/>
+        <ellipse cx="21.8" cy="30.6" rx="2.5" ry="1.4" fill="#f2a0ac" opacity=".75"/><ellipse cx="38.2" cy="30.6" rx="2.5" ry="1.4" fill="#f2a0ac" opacity=".75"/>
+        <path d="M28 31.6q2 1.7 4 0" fill="none" stroke="#7a3b35" stroke-width="1.3" stroke-linecap="round"/>
+        <!-- front hair: soft see-through bangs + face-framing strands -->
+        <path class="hair-front" d="M17 25.5c-.4-9.5 5.4-15.5 13-15.5s13.4 6 13 15.5c-1.6-3.4-3.6-5.6-6-6.8.4 2.2-.2 3.8-1.4 4.8-.2-2.4-1.4-4.2-3-5.2-1.4 2.2-3.4 3.6-6 4.2.6-1.2.8-2.4.6-3.6-2.6 1.4-4.6 3.6-6 6.6z" fill="#3b2419"/>
+        <path d="M17.6 24c-1.6 5-1.4 10.5.6 15M42.4 24c1.6 5 1.4 10.5-.6 15" fill="none" stroke="#3b2419" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M22 13.5q4-2.6 9-2" fill="none" stroke="#6b4636" stroke-width="1" stroke-linecap="round" opacity=".8"/>
+      </g>
     </svg>`;
   const TREE = `<svg viewBox="0 0 60 70"><rect x="26" y="44" width="8" height="22" rx="3" fill="#9a7244" stroke="#1c5631" stroke-width="2.5"/><g fill="#58c06a" stroke="#1c5631" stroke-width="2.5"><circle cx="30" cy="26" r="18"/><circle cx="16" cy="38" r="12"/><circle cx="44" cy="38" r="12"/></g><g fill="#84d68f"><circle cx="24" cy="20" r="5"/><circle cx="40" cy="34" r="3"/></g></svg>`;
   const BUSH = `<svg viewBox="0 0 60 36"><g fill="#84d68f" stroke="#1c5631" stroke-width="2.5"><circle cx="18" cy="22" r="12"/><circle cx="42" cy="22" r="12"/><circle cx="30" cy="15" r="13"/></g><g fill="#f5a3b7"><circle cx="22" cy="14" r="2.5"/><circle cx="38" cy="20" r="2.5"/><circle cx="28" cy="25" r="2"/></g></svg>`;
@@ -147,7 +167,8 @@
 
     map.innerHTML = `
       <svg class="trail" viewBox="0 0 ${W} ${H}" aria-hidden="true">
-        <path d="${d}" fill="none" stroke="rgba(39,122,63,.16)" stroke-width="${mobile ? 48 : 56}" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${d}" fill="none" stroke="#b89a68" stroke-opacity=".28" stroke-width="${mobile ? 50 : 58}" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${d}" fill="none" stroke="#e6d6ad" stroke-opacity=".45" stroke-width="${mobile ? 34 : 40}" stroke-linecap="round" stroke-linejoin="round"/>
         <g id="tufts"></g><g id="stones"></g>
         <path id="trail" d="${d}" fill="none" stroke="none"/>
         <path id="measure" fill="none" stroke="none"/>
@@ -170,25 +191,43 @@
       lens[tp.stop] = measure.getTotalLength();
     });
 
-    // lay the stepping stones (seeded, so the path looks the same every visit)
+    // lay a natural stepping-stone path (seeded, so it looks the same every visit)
     const rnd = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(42);
-    const step = mobile ? 30 : 34, off = mobile ? 7 : 9, big = mobile ? 10 : 12;
-    const STONE = ['#dcd6c8', '#cfc7b6', '#e6e1d5', '#c6bead', '#d6d0c0'];
+    const step = mobile ? 31 : 35, off = mobile ? 6 : 8, big = mobile ? 10.5 : 12.5;
+    const STONE = ['#cfcabd', '#bdb7a8', '#d9d4c8', '#b3ad9f', '#c8c2b4', '#c2bcae'];
+    const mid = (a, b) => `${((a[0] + b[0]) / 2).toFixed(1)},${((a[1] + b[1]) / 2).toFixed(1)}`;
+    const blob = (rx, ry) => { // irregular, rounded stone outline
+      const n = 8, pts = [];
+      for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, r = 1 + (rnd() - .5) * .3; pts.push([Math.cos(a) * rx * r, Math.sin(a) * ry * r]); }
+      let dd = `M${mid(pts[n - 1], pts[0])}`;
+      for (let i = 0; i < n; i++) dd += ` Q${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)} ${mid(pts[i], pts[(i + 1) % n])}`;
+      return dd + 'Z';
+    };
     let st = '', tu = '';
-    for (let l = 8, k = 0; l < total - 4; l += step * (.85 + rnd() * .3), k++) {
+    for (let l = 8, k = 0; l < total - 4; l += step * (.82 + rnd() * .36), k++) {
       const p = trail.getPointAtLength(l), q = trail.getPointAtLength(Math.min(total, l + 2));
       const ang = Math.atan2(q.y - p.y, q.x - p.x), nx = -Math.sin(ang), ny = Math.cos(ang);
-      const side = (k % 2 ? 1 : -1) * off * (.6 + rnd() * .6);
+      const side = (k % 2 ? 1 : -1) * off * (.5 + rnd() * .7);
       const x = p.x + nx * side, y = p.y + ny * side;
-      const rx = big + rnd() * 4, ry = rx * (.62 + rnd() * .2), rot = ang * 180 / Math.PI + (rnd() * 40 - 20);
-      st += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})"><ellipse rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${STONE[k % STONE.length]}" stroke="#1c5631" stroke-width="2.2"/><ellipse cx="${(-rx * .3).toFixed(1)}" cy="${(-ry * .35).toFixed(1)}" rx="${(rx * .35).toFixed(1)}" ry="${(ry * .22).toFixed(1)}" fill="#fff" opacity=".55"/></g>`;
-      if (rnd() < .3) { // grass tuft beside the path
-        const s2 = (rnd() < .5 ? -1 : 1) * (mobile ? 28 : 33), gx = p.x + nx * s2, gy = p.y + ny * s2;
-        tu += `<path d="M${(gx - 6).toFixed(1)} ${(gy + 4).toFixed(1)}l2-9 2 8 2-11 2 11 2-7 2 8" fill="none" stroke="#36a04b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
-      }
-      if (rnd() < .14) { // pebble
-        const s3 = (rnd() < .5 ? -1 : 1) * (mobile ? 19 : 23);
-        st += `<circle cx="${(p.x + nx * s3).toFixed(1)}" cy="${(p.y + ny * s3).toFixed(1)}" r="${(2.5 + rnd() * 2).toFixed(1)}" fill="#cfc7b6" stroke="#1c5631" stroke-width="1.5"/>`;
+      const rx = big + rnd() * 4.5, ry = rx * (.6 + rnd() * .22), rot = ang * 180 / Math.PI + (rnd() * 50 - 25);
+      const shape = blob(rx, ry), col = STONE[Math.floor(rnd() * STONE.length)];
+      st += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})">` +
+        `<path d="${shape}" transform="translate(1.6 2.6)" fill="#143d24" opacity=".22"/>` +
+        `<path d="${shape}" fill="${col}" stroke="#4d5547" stroke-width="1.6"/>` +
+        `<ellipse cx="${(rx * .22).toFixed(1)}" cy="${(ry * .3).toFixed(1)}" rx="${(rx * .55).toFixed(1)}" ry="${(ry * .38).toFixed(1)}" fill="#000" opacity=".07"/>` +
+        `<ellipse cx="${(-rx * .3).toFixed(1)}" cy="${(-ry * .38).toFixed(1)}" rx="${(rx * .34).toFixed(1)}" ry="${(ry * .2).toFixed(1)}" fill="#fff" opacity=".5"/>` +
+        (rnd() < .22 ? `<g fill="#7fbf68"><circle cx="${(rx * .55).toFixed(1)}" cy="${(-ry * .25).toFixed(1)}" r="1.6"/><circle cx="${(rx * .7).toFixed(1)}" cy="${(ry * .05).toFixed(1)}" r="1.2"/><circle cx="${(rx * .45).toFixed(1)}" cy="${(ry * .2).toFixed(1)}" r="1"/></g>` : '') +
+        `</g>`;
+      const r1 = rnd();
+      if (r1 < .42) { // grass tuft beside the path
+        const s2 = (rnd() < .5 ? -1 : 1) * (mobile ? 27 : 32) * (.9 + rnd() * .3), gx = p.x + nx * s2, gy = p.y + ny * s2;
+        tu += `<path d="M${(gx - 6).toFixed(1)} ${(gy + 4).toFixed(1)}l2-9 2 8 2-12 2 12 2-8 2 9" fill="none" stroke="${rnd() < .5 ? '#36a04b' : '#4fb35f'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+      } else if (r1 < .5) { // a little flower
+        const s2 = (rnd() < .5 ? -1 : 1) * (mobile ? 28 : 34), gx = p.x + nx * s2, gy = p.y + ny * s2;
+        tu += `<use href="#daisy" x="${(gx - 6).toFixed(1)}" y="${(gy - 6).toFixed(1)}" width="12" height="12"/>`;
+      } else if (r1 < .62) { // pebble
+        const s3 = (rnd() < .5 ? -1 : 1) * (mobile ? 18 : 22);
+        st += `<circle cx="${(p.x + nx * s3).toFixed(1)}" cy="${(p.y + ny * s3).toFixed(1)}" r="${(2.2 + rnd() * 2).toFixed(1)}" fill="#c8c2b4" stroke="#4d5547" stroke-width="1.2"/>`;
       }
     }
     map.querySelector('#stones').innerHTML = st;
@@ -268,7 +307,7 @@
           ${next ? `<a class="chip-btn pink" href="${next.letter ? '#letter' : '#stop/' + next.id}">${esc(next.title)} →</a>` : ''}
         </nav>
       </article>`;
-    if (firstTime) setTimeout(() => celebrate(s.size === 'big' ? 46 : 16), 250);
+    if (firstTime) setTimeout(() => s.size === 'big' ? celebrate(22) : burstTop(), 250);
   }
 
   function renderGallery() {
@@ -337,6 +376,7 @@
   }
 
   /* ---------- confetti ---------- */
+  const burstTop = () => burst(innerWidth / 2, 150, 14, 120);
   function celebrate(n) {
     burst(innerWidth / 2, innerHeight / 2.4, 18, 200);
     if (reduce) return;

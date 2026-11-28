@@ -315,6 +315,7 @@
     const seen = new Set();
     const all = [];
     for (const s of stops) for (const p of s.photos || []) if (!seen.has(p.src)) { seen.add(p.src); all.push(p); }
+    for (const p of data.extraPhotos || []) if (!seen.has(p.src)) { seen.add(p.src); all.push(p); }
     lbSets.gallery = all;
     view.innerHTML = `
       <div class="fade-in">

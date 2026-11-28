@@ -23,69 +23,61 @@ window.App = window.App || {};
   App.memories = {
     officialDate: '2025-04-02', // used for the "together for…" counter
 
+    // photos not tied to a stop yet (unknown dates) — still shown in the gallery
+    extraPhotos: pics('close-1', 'close-2', 'school-candid-1', 'school-candid-2'),
+
     // Photo placements are still guesses (file dates are unreliable) — move them when you know where each belongs.
     stops: [
       {
         id: 'first-chat', size: 'big', icon: '💬',
-        date: '2024-12-10', // first Instagram chat, 7:30 pm
+        date: '2024-12-10',
         title: 'where it all started',
+        subtitle: '7 palang kinakabahan na ako',
         photos: [],
         note: `
-          Mahal,
+          Alam ko na nun na crush mo ko. Dahil kay Lennox HAHAHAHA, yung kwento nya na kumalat. To be honest isa yun sa mga rason kaya ako naglakas loob, pero gaya ng sinabi ko sayo nung gabing yun, gusto ko naman talaga yung mga nakikita ko sayo, pinipigilan ko lng sarili ko.
 
-          Alam ko alam mo na 'to. Ilang beses ko na rin 'tong naikwento sa'yo. Pero ngayong anniversary natin, parang gusto kong balikan ulit. Ang tagal na pala, no? Parang ibang buhay na nung mga araw na 'yun.
+          Tsaka nung mga araw bago nun parang iniiwasan mo na ako, dati nakikita kita tumitingin tapos biglang wala na. Natakot ako na baka huli na and baka magregret ako kung hindi ko nasabi.
 
-          Pero 'yung pakiramdam ko nun, tandang-tanda ko pa. Hindi lang ako kinakabahan. Parang sasabog na 'yung dibdib ko. Alas siyete pa lang, nakatitig na ako sa chat natin. Type, bura, type ulit. Isang "hello" lang 'yun, pero pakiramdam ko 'yun na 'yung pinakamabigat na salitang naisulat ko sa buong buhay ko.
+          7 palang nagiisip na ako kung isesend ko ba yung hello. Mga 7:30 ko na sya nasend, halos isang oras yun HAHAHA isang hello lng pero ang hirap. Hindi ko pa alam nun na inaapoy ka pala ng lagnat, tapos after ko sabihin na may gusto ako sayo "pagaling ka bye" agad ako na parang tatakas na HAHAHAHA.
 
-          Ang totoo, hindi ko na kayang hindi sabihin. Araw-araw kitang nakikita sa classroom, tapos biglang parang iniiwasan mo na ako. Doon ako natakot. Hindi sa pwede mo akong i-reject. Mas natakot ako na baka lumipas 'yung pagkakataon at habambuhay kong iisipin kung ano sana kung nagsalita lang ako. Kaya kahit nanginginig 'yung kamay ko, pinindot ko.
+          Tapos sabi mo "first of all i like you rin." Alam ko na nga diba, pero iba pala pag ikaw mismo yung nagsabi, you don't know how happy i was.
 
-          Tapos sabi mo, "first of all i like you rin." Hindi ko alam kung paano ko ipapaliwanag 'yung naramdaman ko. Parang biglang tumahimik 'yung buong mundo, tapos ikaw lang 'yung naririnig ko. Hindi ko alam na nilalagnat ka pala nun. Hindi ko rin alam na matagal mo na pala akong gusto.
-
-          Ikaw ang una kong pinagconfessan. Ikaw ang una kong totoong kachat. At hanggang ngayon, ikaw pa rin ang pinakamagandang desisyon na ginawa ko. Salamat sa Diyos at naglakas-loob ako na mag-"hello."
-
-          Mahal na mahal kita.
+          First time ko mag confess nun sa buong buhay ko, tapos ikaw pa first real chat ko sa ig na pang kpop lng sana. Buti nalang ikaw. Salamat sa Dios naisipan ko mag hello hehe.
         `,
       },
       {
         id: 'photobooth', size: 'small', icon: '📸',
         date: '2025-01-10',
         title: 'photobooth days',
-        subtitle: '\'yung picture natin',
-        photos: pics({ src: 'photobooth-1', caption: 'our first strip' }, { src: 'photobooth-2', caption: 'with doodles 💛' }, { src: 'photobooth-3', caption: 'peace sign gang' }),
+        subtitle: 'sulit yung 200',
+        photos: pics({ src: 'photobooth-1', caption: 'our first strip' }, { src: 'photobooth-2', caption: 'my first background photo' }, { src: 'photobooth-3', caption: 'peace sign gang' }),
         note: `
-          Mahal,
+          Sulit talaga yung 200 HAHAHAHA. Hati pa tayo nun kasi wala akong barya, hanggang ngayon medyo nahihiya parin ako dun, plinano ko pa naman yung date na yun pati yung bibilhan sana kita ng graham, tapos yung watsons hindi na natuloy kasi biglang nag karaoke.
 
-          Naaalala mo pa ba 'yung date natin, bago pa naging tayo? 'Yung biglaang karaoke, 'yung Watsons na hindi na natuloy, at 'yung picture natin na hati pa tayo sa bayad kasi kulang 'yung barya ko. Sulit naman 'yung dalawang daan, no? Ang ganda mo kasi dun.
+          Hindi pa tayo nun pero ang saya ko na. Pauwi gusto ko lng sana mag slow walk para makasama pa kita ng matagal tagal, kaso ang bilis nyo maglakad. Tapos naka akbay pa ako sayo nung nakita tayo nung ka-tk ko sa court, buti natanggal ko agad kamay ko HAHAHA kinabahan talaga ako dun.
 
-          Pero alam mo kung ano talaga 'yung tumatak sa'kin? Pauwi na tayo, at gusto ko lang mag-slow walk. Kahit ilang minuto pa, basta mas matagal kitang kasama.
+          Kinabukasan tinanong ko kung bat hindi mo pa nilalabas yung pic natin, sabi mo baka makita nila. Tapos after ilang araw nalaman ko ginawa mo lng palang bookmark, lagi nalang nakaipit dun sa libro mo. Sabi ko nga ako nalang mag tatabi para nakakahinga naman sya.
 
-          Tapos nalaman ko, hindi mo mailabas sa bag 'yung picture kasi baka makita nila, kaya ginawa mo na lang pang-bookmark. Hindi mo alam kung gaano ako kinilig dun. Parang ako 'yung nakaipit sa libro mo, binubuklat mo araw-araw.
+          Pero alam mo ba yun yung first background photo ko, kaya okay lng kahit nakaipit sya sayo, nasa phone ko naman sya araw araw.
 
-          Hindi pa tayo nun, pero sinabi ko na sa'yo: "my favorite future gf, my favorite future wife, my favorite everything." Seryoso ako nun. Mas seryoso ako ngayon.
-
-          Mahal na mahal kita.
+          ps. nakakahinga na ba sya ngayon? HAHAHAHA
         `,
       },
       {
         id: 'prom', size: 'big', icon: '💃',
         date: '2025-02-21',
         title: 'prom night',
-        subtitle: '\'yung gabing naisayaw kita',
+        subtitle: 'i\'ll wait',
         photos: pics({ src: 'prom-1', caption: 'you in green 💚' }, { src: 'prom-selfie-1', caption: 'us' }, { src: 'prom-dance-1', caption: 'our dance' }, 'prom-dance-2', 'prom-3', 'prom-selfie-2', 'prom-4', 'prom-2', 'prom-dance-3'),
         note: `
-          Mahal,
+          Our prom!!!! nung mga panahon na to you don't know how excited I was and how i would love to take you on a dance that day, ilang araw bago nun sinabi ko na sayo na gusto na kita maisayaw. Even though nag chchat tayo at syempre tago pa kila tita, nung una na nandun tayo sa labas ng school masaya ako, na nasilayan ko yung ganda mo. Bagay na bagay sayo yung dress mo kaya tingin ako ng tingin sayo. Yung "pogi n masungit" daw ako sa labas ng court, rest face ko lng talaga yun promise HAHAHAHA.
 
-          Naaalala mo pa ba 'yung prom? Ilang araw bago nun, sinabi ko na sa'yo, "Gusto na kita maisayaw baby ko." Tapos dumating 'yung gabing 'yun, at nakita kita sa gown mo. Totoo 'yung sinabi ko pag-uwi: bagay na bagay sa'yo. Kaya nga tingin ako nang tingin sa'yo buong gabi. 'Yung sinasabi mong "pogi na masungit" ako dun sa labas ng court? Hindi 'yun sungit, mahal. Hindi ko lang alam kung saan ko ilalagay 'yung kaba ko.
+          Tapos nung gabing yun tinanong kita ulit sa sagot mo. Sabi mo hindi mo pa masabi, next year daw. Alam ko naman na may halong asar yun, kasi dati sabi mo pa nga next next year tapos "joke lang kasi" HAHAHA. Pero sineryoso ko parin, kasi kung yun talaga kailangan mo edi yun.
 
-          Napicturan pa tayo habang sumasayaw. Hindi ko na maalala kung tama ba 'yung steps ko. Ang naaalala ko lang, ang lapit mo, at parang tumigil 'yung buong court.
+          Pag uwi chinat kita na I understand and I'll wait. Tapos mga 12:40 na sinabi ko ulit, "I'll wait for you baby kung kailan ready ka na po sagutin ako." Sabi mo naiiyak ka daw kasi masaya ka. Hindi mo lng alam pero ako rin.
 
-          Tapos hiningi ko 'yung sagot mo. Sabi mo hindi mo pa masabi, baka next year pa. Inintindi ko, kahit gustong-gusto ko na. Pauwi, nakasandal ako sa'yo sa sasakyan hanggang sumakit 'yung leeg ko, at worth it. Ikaw naman, naka-paa na kasi ang sakit na ng paa mo.
-
-          Sabi ko pa nun, "Sana mag-fast forward nalang ang mundo." Sagot mo, "Iabot ko remote, ikaw na mag-fast forward."
-
-          Hindi ko na pala kinailangan ng remote. Pero kahit pinaghintay mo pa ako nang mas matagal, hihintayin pa rin kita. Sabi ko nga nun, "I'll wait for you." Ganun pa rin hanggang ngayon.
-
-          Mahal na mahal kita.
+          Ang bilis lng pala ng next year mo, wala pang dalawang buwan HAHAHAHA. Pero kahit totoong next year pa yun, hinintay parin kita.
         `,
       },
       {
@@ -93,69 +85,59 @@ window.App = window.App || {};
         date: '2025-04-02',
         title: 'the day you said yes',
         subtitle: 'oo nangaa!!!!!',
-        photos: pics('close-1', 'close-2'),
+        photos: [],
         note: `
-          Mahal,
+          Sorry muna bago ang lahat.
 
-          Ang tagal na pala, no? Pero kapag naiisip ko 'yung gabing 'yun, bumibilis pa rin 'yung tibok ng puso ko.
+          Sorry sa kakulitan ko nung mga panahon na yun. Sinabi mo na sakin dati na ayaw mong madaliin, na feeling mo namamadalian ka satin, sabi mo pa hindi mo gets bakit yung iba ang bilis bilis. Tapos ako sasabihin ko "I can wait" pero after ilang araw "kailan kita magiging gf" na naman, "sagutin mo na ko", paulit ulit. Ang kulit ko talaga i know. Gusto lng talaga kita maging akin na, pero hindi tama na ako lng yung nagmamadali para sating dalawa.
 
-          Alas-dos na ng madaling araw. Galing tayo sa mahabang usap, 'yung mabigat, na umiyak ka pa nga. Tinanong kita kung okay ka na. Sinabi ko sa'yo na kung hindi kita nakilala, sobrang boring sana ng grade 10 ko. Na dati hindi ako naniniwala kay mama na highschool ang pinakamasaya, pero nung nakilala kita, naintindihan ko na.
+          Tapos yung gabing yun, lagpas 3 na, sinabi ko "We will stay forever hanggang sa makasal tayo hanggang sa mamatay po tayo haa" sabi mo opo. Tapos ayan na naman ako, "Why ba hindi pa maging tayo?" HAHAHA kahit ako napapailing sa sarili ko. Sabi ko pa willing naman ako maghintay, gusto ko lng malaman yung reason.
 
-          Tapos sinabi ko 'yung pangako ko: "We will stay forever hanggang sa makasal tayo hanggang sa mamatay po tayo haa." Sumagot ka ng "Opo." Halos hindi na ako makahinga nun.
+          Tapos bigla mong sinabi "gusto mo ba ngayon na?" naghahanap ka lng pala ng perfect time. Tapos "Oo nangaa!!!!!" "Lah" lng nasabi ko. Tapos "Tayo na po?" para sure. "edi sige."
 
-          Kaya naglakas-loob ulit ako. Tinanong kita kung bakit hindi pa pwedeng maging tayo, at sinabi kong willing akong maghintay. Tapos bigla mong sinabi, "Gusto mo ba ngayon na?" Naghahanap ka lang daw ng perfect time. Hindi pa ako nakakabawi, dumating na 'yung "Oo nangaa!!!!!"
-
-          "Lah." 'Yun lang ang nasabi ko. Tapos, para sigurado: "Tayo na po?"
-
-          "Edi sige."
-
-          Mahal, hindi ko kayang ilarawan 'yung naramdaman ko. Parang lahat ng kaba ko simula nung unang "hello," sabay-sabay na naging saya. Gusto kong sumigaw, pero madaling araw, kaya nag-type na lang ako nang nag-type ng "I love you." Sabi ko, "I can fully say na akin ka na po." Sabi ko pa, ang sarap ng tulog ko. Pero ang totoo, ayaw ko pang matapos 'yung gabi. Nag-extend pa nga tayo ng apat na minuto.
-
-          Nagplano pa tayong pumasok nang maaga para makapaglakad-lakad muna, kasi pag nasa loob na tayo, hindi na kita mayayakap.
-
-          'Yung pangako ko nung gabing 'yun, hawak ko pa rin. Hanggang sa makasal tayo. Hanggang dulo.
-
-          Mahal na mahal kita.
+          you don't know how happy i was nun, ang sarap ng tulog ko after HAHAHA. Pero sorry parin talaga ha, and thank you kasi kahit ang kulit ko hinintay mo parin yung time na ready ka talaga. I'll try my best na hindi na kita mamadaliin sa kahit ano, promise po.
         `,
       },
       {
         id: 'm1', size: 'small', icon: '1',
         date: '2025-05-02',
         title: '1st monthsary',
-        subtitle: 'our first month',
-        photos: pics('school-candid-1', 'school-candid-2'),
+        subtitle: 'nakakabitin',
+        photos: [],
         note: `
-          Mahal,
+          Nagtatampo talaga ako nung swimming, ngayon ko lng aaminin HAHAHAHA. Hindi ko pinahalata (sana) pero parang ang layo mo buong araw, kasama mo sila tapos ako andun lng, parang hindi mo ko sinasama. Gets ko naman, last na pagkikita na yun ng section kaya syempre gusto mo rin sila makasama. Pero bago palang yung swimming sinabi ko na sayo na baka nakakabitin, ayun nga nangyari.
 
-          Naaalala mo pa ba 'yung una nating monthsary? Ang tagal na pala nun, no? Isang buwan pa lang tayo, pero pakiramdam ko noon parang ang tagal na kitang mahal.
+          Sa dulo nalang talaga tayo nagkausap ng maayos, nung pinapaahon na tayo. Tapos ayun uwian na agad. Bat ba pag kasama kita ang bilis ng oras.
 
-          Bakasyon pa nun. Kakagaling lang natin sa swimming, pero nabitin ako. Andun ka nga, pero halos hindi tayo nagkausap nang maayos. Kaya pag-uwi, dalawang araw pa lang kitang hindi nakikita, miss na miss na agad kita. Sabi ko pa sa'yo, parang bawat minuto isang oras.
+          Kaya pag uwi nabitin talaga ako. Halos lahat ng kita natin nung mga linggo na yun ganun, magkasama tayo pero hindi talaga tayo nagkakausap. Dalawang araw palang kitang hindi nakikita miss na miss na kita, sabi ko pa sayo parang bawat minuto isang oras. Tapos 12 palang ikaw pa yung unang bumati ng "Happi monthsarry mahaal", wala pa akong gift, picture ko lng sa tabi ng sunflower mo yung naibigay ko HAHAHA sorry madam.
 
-          Tapos pagpatak ng hatinggabi, ikaw pa 'yung unang bumati: "wao twelb n pala, Happi monthsarry mahaal." Wala akong regalo nun. Ang naibigay ko lang, 'yung picture ko kasama 'yung paborito mong bulaklak. Akala ko corny, pero sabi mo, "sa favorite flower q p tlg." Ang saya-saya ko nun, sobra. Kinabukasan, sabay pa tayong nanonood ng PBB habang nagchachat, ikaw 'yung taga-update ko. Sabi ko nga, pwede ka nang maging host.
+          Isang buwan pa lng tayo nun tapos bakasyon pa, matagal pa bago ulit tayo magkita. Sabi ko kaya ko tiisin yun kasi forever naman kita makakasama.
 
-          Simple lang lahat nun. Walang date, walang gift, puro chat hanggang madaling-araw. Pero tandang-tanda ko 'yung pakiramdam: parang ako na 'yung pinakaswerteng tao sa buong mundo. Isang buwan pa lang, pero sinabi ko na sa'yo, "Many more years to come," at "I hope we'll love each other forever." Seryoso ako nun. Mas seryoso ako ngayon.
-
-          Mahal na mahal kita.
+          Next swimming dikit na ako sayo buong araw, bahala ka na 😤
         `,
       },
       {
         id: 'm2', size: 'small', icon: '2',
         date: '2025-06-02',
         title: '2nd monthsary',
-        subtitle: 'hanggang umaga',
+        subtitle: 'playing with my baby',
         photos: pics({ src: 'plato-1', caption: 'our little island' }, 'plato-4', 'plato-2', 'plato-3', 'plato-5', { src: 'among-us', caption: 'among us 🔪' }, { src: 'roblox', caption: 'roblox garden' }),
         note: `
-          Baby ko,
+          mga naalala ko nung gabi bago ng 2nd monthsary natin, nilista ko na para hindi ko makalimutan:
 
-          Pangalawang buwan natin. Ikaw pa nga 'yung nakaalala nun. Gabi pa lang, sinabi mo na, "its our monthsarry n pla bukas." Ako naman, ang unang naisagot ko, "sorry me wala gift sayo." Hanggang ngayon natatawa ako sa sarili ko.
+          1. Mga 7 naglalaro tayo sa Plato tapos nagpicture tayo ng mga character natin. Ako gumawa ng story pero ang pangit ng edit ko, nahihiya pa nga ako ipost HAHAHA kaya ikaw na nag edit. "playing with my baby" nilagay ko, sabi mo "asus, may baby pa nga".
 
-          Pero 'yung gabing 'yun, isa sa mga paborito ko. Pagpatak ng hatinggabi, nagbatian tayo, tapos hindi na tayo tumigil mag-usap hanggang umaga. Kinuwento mo pa sa'kin 'yung buong Final Destination kahit ayaw ko 'yun panoorin. Tapos napunta tayo sa future: sabi ko gagawa ako ng gaming room para sa'min ng magiging anak natin, pero ikaw lang ang may access, at papagalitan mo kami kasi puro kami laro. Inasar mo pa ako na baka may babae na ako sa trabaho. Sabi ko, ikaw lang ang babae sa buhay ko. Totoo pa rin 'yun.
+          2. Nahilo ako kakalaro kaya tumigil muna ako, ikaw tuloy tuloy parin. Pagbalik mo naka upgrade na lahat ng gamit mo, wala lng diamond. Sabi ko tutulungan kita kunin yung mga hat, ako yung cowboy, ikaw yung green na lucky hat. Bibigyan pa sana kita ng ruby ko.
 
-          Tapos 'yung mga tanong ko na parang laro. Yakap ko araw-araw o isang milyon? Kunwari pinili mo 'yung pera, pero ipapakulong mo raw 'yung gumawa ng rule na bawal mo akong yakapin. At nung tinanong ko kung iiwan mo ako kapag binayaran ka, sagot mo, "bago pa nila aq traydorin naka alis n tayong dalawa." Sabi mo pa, "kaya q i risk life q para sa'yo." Antok na antok na ako nun, pero kilig na kilig pa rin.
+          3. Bigla mong naalala "its our monthsarry n pla bukas". Sorry wala akong gift, sabi mo ikaw rin naman wala. Twinning HAHAHA.
 
-          Kinakabahan ka na rin nun sa pasukan, ang dami mong iniisip. Sabi ko, ipasa-Diyos mo lahat, andito lang ako. Hanggang ngayon, andito pa rin ako. At gaya ng sinabi ko nung gabing 'yun: papakasalan pa kita, kaya alagaan mo sarili mo, ha?
+          4. Nag sorry ka kasi feeling mo panget ka kausap that day, marami ka lng iniisip. Hindi ka panget kausap. Kahit ano mangyari iintindihin kita, sinabi ko yan nun at sinasabi ko ulit.
 
-          I love you sososososo much.
+          5. Kinwento mo yung buong Final Destination kahit sinabi kong ayoko panoorin. Alam ko na tuloy kung pano namatay si Bobby kahit hindi ko pinanood.
+
+          6. Sabi ko pag nag end yung world pupunta ako sainyo, kahit ano mangyari basta kasama kita. Totoo yun.
+
+          7. 12 na. Happy monthsarry ulit sa playing with my baby ko hehe
         `,
       },
       {
@@ -165,149 +147,150 @@ window.App = window.App || {};
         subtitle: 'mahal na sangre',
         photos: [],
         note: `
-          Mahal,
+          Sa mahal na sangre,
 
-          'Yung pangatlong buwan natin, aaminin ko, hindi 'yun ang pinakamagandang simula. Ilang araw bago nun, may nagawa akong mali, at nasaktan kita. Humingi ka ng konting space, at kahit ang hirap para sa'kin, binigay ko. Kaya nung bumati ako ng "Happy monthsarry pooo," inadvance ko na, baka kasi makatulog ako, at sinabi ko lang 'yung totoo: "Thank youuu for being my happiness." Bumati ka pa rin pabalik. At kinabukasan, kahit nagtatampo ka pa, sabi mo hindi mo kayang hindi ako makausap. Hindi ko makakalimutan 'yun.
+          Una sa lahat patawad po kung tinawanan kita nung sinabi mong magiging ganap na sangre ka na, akala ko kasi joke HAHAHAHA. Muntik na tuloy ako itapon sa mundo ng mga tao. Pero gaya ng sinabi ko nun (take 2 pa nga), sayo lang po ako mahal na sangre. Irl din.
 
-          Kakasimula lang din ng klase nun. Sabaw ka raw lagi, pagod, ang daming iniisip. Pero sa gitna nun, nakapasok ka sa collab, sa lathalain pa rin. Nakita ko pa 'yung pangalan mo na naka-post, at ang yabang-yabang ko sa isip ko: girlfriend ko 'yan. Sabi ko ipagpe-pray kita na manalo ka. Ginawa ko talaga.
+          Hindi ka corny. Sabi mo hindi ka na mag jojoke, hindi ka na magiging oa, magiging nonchalant ka na daw. Wag po. Minsan hindi ko lng gets kasi iba tayo ng humor pero natatawa naman ako, promise.
 
-          Tapos bigla kang naging "sangre." Sabi mo hindi ka na raw magjo-joke, magiging nonchalant ka na. Ako naman, "Sayoooo lang po akooo mahal na sangreee." Corny? Oo. Pero sa'yo lang talaga ako, kahit anong tawag mo sa sarili mo.
+          Medyo hindi rin tayo okay nung mga araw na yun, alam ko dahil sakin. Pero sabi mo kahit ayaw mo, hindi mo kaya na hindi ako kausapin. Thank you dun, sobra.
 
-          Sinabi ko rin sa'yo nun na ikaw ang pahinga ko, na pag kausap kita, parang nare-rest ako. Hanggang ngayon, ganun pa rin. At pinaalala ko sa'yo na magja-Japan pa tayo, kaya bawal sumuko.
+          Tapos nakapasok ka pa sa collab, lathalain parin. Sabi ko pag nanalo kayo nasa labas na yung pic at name mo, sabi mo name nalang wag na pic. Bakit?? ang ganda mo kaya. Sabi ko ipagpe-pray kita na manalo ka.
 
-          Salamat kasi kahit hindi ako perpekto nun, hindi mo ako binitawan. Doon ko natutunan na ang pagmamahal, hindi lang puro kilig. Pakikinig din pala.
+          Kahit sabaw ka lagi nun at pagod, wag ka susuko ha, mag jajapan pa tayo. Tsaka ikaw nga pahinga ko eh, pag kausap kita narerest ako.
 
-          Mahal na mahal kita, mahal na sangre ko.
+          Yung tinapon mo sa mundo ng mga tao,
+          JO
         `,
       },
       {
         id: 'm4', size: 'small', icon: '4',
         date: '2025-08-02',
         title: '4th monthsary',
-        subtitle: 'happy monthsarry x4',
+        subtitle: 'advance pa nga yung bati ko',
         photos: [],
         note: `
-          Langga,
+          Ok so may aaminin ako, nung 4th monthsary natin hindi ako yung pinaka magaling na boyfriend.
 
-          Pang-apat na buwan natin, at ako naman 'yung hindi mapakali. Binati kita sa IG, tapos sa Messenger, tapos sa IG ulit, tapos sa Messenger ulit. Paulit-ulit kong sinabi 'yung "Happy monthsarry baby," kasi gusto kong siguradong makita mo. Madaling-araw na nung nakapag-reply ka: "Happy monthsarry bebi, i love youw." Sulit lahat ng paghihintay.
+          Advance pa nga yung bati ko eh, 8 palang ng gabi "Happy monthsarry baby, advanceee uhehehe" tas sabi mo "bukas pa" HAHAHA. Pero bago pa nun umiiyak ka na kasi ang dami mong kinaiinisan nung araw na yun, pati yung can opener na ayaw bumukas. Tapos ako, puro "wag mo nalang pansinin", "hindi sila worth it", "wag ka mastress" yung sagot ko. Nung 1am na, sinabi mo na rin sakin na nakakabingi na pag lagi sinasabing wag ma stress, kasi gusto mo lang naman sabihin yung nararamdaman mo.
 
-          Ang busy mo nun, sobra. Halos hindi ka na natutulog: reporting, sayaw, sanaysay, ang dami. Kaya nung araw na 'yun, ang naitreat ko lang sa'yo, 'yung kinain natin. Pinapili pa kita kasi gusto ko 'yung gusto mo talaga ang makain mo, pero ang indecisive mo, hehe. Okay lang. Sabi ko, masanay ka na, kasi gusto lang talaga kitang i-treat. Nangako pa ako na pagkatapos ng periodical, aayain kita ng totoong date.
+          Honestly natamaan ako nun kasi akala ko tumutulong ako, pero you were right. Hindi mo kailangan ng solusyon palagi, kailangan mo lang ng kakampi na nakikinig. Sorry po kung minsan napaka bobo ko mag response, sinabi ko na yan nun at totoo pa rin, pero tinatry ko talaga, iniisip ko muna bago ko isend.
 
-          Tapos ilang araw lang, nagpagupit ka. Nag-sorry ka pa kasi hindi mo natupad 'yung pangakong pahahabain mo 'yung buhok mo. Langga, wala akong pakialam kung mahaba o maikli. Ang ganda-ganda mo pa rin. Sinabi ko 'yun nun, at sasabihin ko ulit ngayon.
+          Kaya ito ulit yung promise ko: rant ka lang. kahit gaano kahaba, kahit 2am na. Hindi na ako mag "wag ka mastress", makikinig lang ako tas pag tapos ka na saka kita yayakapin.
 
-          Doon ko rin unti-unting natutunan na minsan, hindi mo kailangan ng solusyon. Kailangan mo lang ng makikinig. Hindi ko pa 'yun perpekto nun, pero sinusubukan ko.
-
-          Ilang araw bago nun, sinabi ko sa'yo na ikaw ang baby ko, bestfriend, hon, asawa, lablab, everything ko. Hanggang ngayon, wala akong binawi diyan kahit isa.
-
-          Mahal na mahal kita, langga ko.
+          Happy gf day din pala, late lang ng konti hehe
         `,
       },
       {
         id: 'm5', size: 'small', icon: '5',
         date: '2025-09-02',
         title: '5th monthsary',
-        subtitle: 'the one we both forgot',
+        subtitle: 'pareho nating nakalimutan',
         photos: pics({ src: 'little-us', caption: 'if we met as kids 🥹' }, { src: 'guitar', caption: 'playing for you' }),
         note: `
-          Mahal,
+          HAHAHAHA pareho nating nakalimutan yung 5th monthsary natin, wag na tayo mag deny.
 
-          Aminin na natin: 'yung panglimang monthsary natin, pareho nating nakalimutan. Ilang araw pa ang lumipas bago mo naalala: "belated haopy monthsarry," tapos nag-sorry ka pa kasi nalimutan mo. Ang sagot ko, "ako rin nga po eh." HAHAHAHA. Pero alam mo, hindi 'yun dahil hindi ka importante. Ang dami lang talaga nating ginagawa nun.
+          Alam mo ba kung ano lang natatandaan ko nung mismong araw na yun? Pinagalitan mo ako. Nanood kasi kami ng intrams tas nag comshop pa, mag 8 na pauwi palang ako, "anong oras na oh", "tas wala ka pang kasama". Sorry lablab, sabi ko nga hindi na ako magpapagabi hehe. Ang cute lang kasi wala ni isa satin naka alala na monthsary pala, pero yung pag aalala mo sakin present na present.
 
-          Naaalala mo 'yung physics project niyo? Ikaw pa 'yung leader, tapos parang kaunti lang ang tumutulong sa'yo. Naghanap ako ng popsicle sticks para sa'yo, nag-drawing pa ako ng suggestion kong adjustable pillar kahit hindi ko maintindihan 'yung gusto mong sabihin. Nag-sorry ka kasi baka nahihirapan na ako. Sabi ko, "everything that i do for you is gusto ko." Totoo 'yun. Tinulungan pa kita sa measurements, tapos perfect kayo sa draft. Proud na proud ako.
+          2 days later ka pa naka alala, "belated haopy monthsarry" (haopy talaga yung spelling). Nag sorry ka pa na nalimutan mo, ako naman "ako rin nga po eh". Patas lang tayo.
 
-          Bago nun, nanood pa tayo ng movie nang sabay kahit nagla-lag 'yung tablet mo. Sinabi mo rin na malapit mo nang mabuo 'yung Rubik's, at gusto mo sana akong sorpresahin na marunong ka na. Kinilig ako nang sobra dun, hindi mo lang alam.
+          Pero kahit nakalimutan natin yung date, busy naman tayo sa isa't isa nun. Naghanap ako ng popsicle sticks para sa physics project nyo, tinulungan kita sa measurements kahit sabi mo "gigive up na sana ako nun", tas perfect pa kayo sa draft!!!! Sabi ko sayo nun, everything that i do for you is gusto ko. ganun pa rin hanggang ngayon.
 
-          Tapos tinawag mo pa akong "honeybunchsugarplum." Ako naman, "asawagfbabylablab." Ang korni natin, pero ang saya.
+          Love you asawagfbabylablab ko.
 
-          Nung gabing nagbatian tayo, sinabi ko sa'yo na kung susubukan kong sukatin kung gaano kita kamahal, baka mabaliw na ako, kasi hindi na kayang i-contain ng salita. Hanggang ngayon, hindi ko pa rin kayang sukatin. Mas lalo lang lumaki.
-
-          Love na love kita, lablab ko.
+          - your honeybunchsugarplum HAHAHAHA
         `,
       },
       {
         id: 'm6', size: 'small', icon: '6',
         date: '2025-10-02',
         title: '6th monthsary',
-        subtitle: 'palit nalang tayo eyes',
+        subtitle: 'first place!!!!',
         photos: [],
         note: `
-          Baby ko,
+          FIRST PLACE!!!! ng hindi mo pa ineexpect.
 
-          'Yung pang-anim na buwan natin, hindi man natin masyadong nacelebrate, ni hindi nga yata tayo nakapagbatian, pero isa 'yun sa pinakaimportante para sa'kin. Kasi alam nating dalawa kung gaano kahirap 'yung mga linggo bago nun. Muntik na tayong bumitaw. Pero hindi natin kinayang bitawan ang isa't isa.
+          Hindi tayo nakapag batian nung mismong 6th monthsary natin, pero gusto ko balikan tong buwan na to kasi isa to sa mga time na pinaka proud ako sayo.
 
-          Naaalala ko pa 'yung gabing sinabi ko sa'yo, "baby kita forever, tandaan mo po yan." At nung sinabi mong hindi ka maganda, sabi ko, "palit nalang tayo eyes," para makita mo kung gaano ka kaganda sa paningin ko. Hindi ako nagbibiro nun. Hanggang ngayon, gusto ko pa ring makipagpalit.
+          Alam nating dalawa na mabigat yung mga linggo bago nun, kaya nung sinabi mong "thank you po ksi u still here😭", syempre andito ako, san pa ba ako pupunta. Tas sabi mo andami mong mistakes this year, at ang naisip kong pang comfort sayo is ikwento yung korean novel na binabasa ko, yung lalaking pinaka untalented sa kanilang lahat HAHAHA. Di ko alam kung nakatulong, pero sabi mo happy ka na ulit.
 
-          Kaya nung araw ng monthsary natin, simple lang ulit. Training ka buong hapon, pagod, hindi ka pa nakakapag-lunch. Ako naman, walang dalang tubig, at sabi mo, "inom ka nlng po sa tubigan ko maya." Maliit na bagay, pero ang laki ng ngiti ko nun.
+          Then 2 days after, kinwento mo na nasama ka sa collab tapos nag 1st place ka pa sa indiv. Dream mo pala talaga makapag contest. Baby you don't know how happy i was nung binabasa ko yun. Kinakabahan ka pa nun kasi feeling mo hindi mo kaya tapatan yung iba, pero ikaw yung nanalo.
 
-          Bago nun, sabi mo, "thank you po ksi u still here." Baby, wala akong ibang lugar na gustong puntahan. At kinabukasan, kinuwento mo na nag-first place ka nang hindi mo inaasahan, at kasali ka pa sa collab, na pangarap mo dati pa. Sabi ko, hindi mo kailangan ng approval ng kahit sino; talented ka talaga. Proud na proud ako sa'yo. Sobra.
+          Hindi mo kailangan ng validation or approval ng kahit sino, talented ka talaga. Ako nga na tanga magsulat nakakaperfect pa minsan, ikaw pa kaya.
 
-          At bago matulog, sabay pa rin tayong nagdasal. Siguro 'yun ang pinakamagandang regalo nung buwan na 'yun: na kahit galing tayo sa bagyo, magkasama pa rin tayong nagdadasal.
+          Proud na proud ako sayo, writer ko. ✍️
 
-          Ikaw pa rin, baby ko. Ikaw lang.
+          P.S. salamat sa tubig mo nung monthsary natin, wala kasi akong tubigan nun hehe
         `,
       },
       {
         id: 'm7', size: 'small', icon: '7',
         date: '2025-11-02',
         title: '7th monthsary',
-        subtitle: 'magkakapit balikat',
+        subtitle: 'kibit balikat daw 🤷🏻',
         photos: [],
         note: `
-          Mahal,
+          Mga natatandaan ko sa 7th monthsary natin, in no particular order:
 
-          Naaalala mo pa ba nung pitong buwan na tayo? Patapos na 'yung sembreak nun. Nagpagupit ako ng two block, ang haba pa ng pila, tapos pag-upo ko pa lang alam ko na: "pangit pala gupit ko." HAHAHAHA. Ikaw naman, pinasok mo pa sa Gemini 'yung picture ko para lang makita kung anong gupit ang bagay sa akin. Hanggang ngayon natatawa pa rin ako dun.
+          1. 3 palang sabi ko magpapagupit na ako, 6 na nung nakaupo ako. Tas pag upo ko palang alam ko na, "pangit pala gupit ko" HAHAHAHA
 
-          Tapos nung gabi, pasimple akong nagtanong, "may naaalala ka po ba?" Ilang saglit lang, dumating na: "Happy monthsarry🤷🏻🤓☝🏻" sabay amin mo na "almost forgot😓." Okay lang 'yun, mahal. Para akong batang binigyan ng candy nung naalala mo. Sinabi ko pa nga sa'yo nun na iniisip ko na kung anong gagawin natin sa anniversary natin. Pitong buwan pa lang tayo, pero excited na ako sa isang taon.
+          2. Ikaw naman, pinasok mo pa sa Gemini yung picture ko para makita kung anong gupit bagay sakin 🤓☝🏻
 
-          Pero ang pinaka-naaalala ko, 'yung pinagpuyatan mo 'yung physics report mo. Stress na stress ka, wala ka pang magamit na computer. Kaya kahit may sarili akong icacram, ang gusto ko lang nun ay matulungan ka. Lagpas hatinggabi na, pinapaliwanag ko pa rin sa'yo kung bakit may cos sa W = Fdcosθ. Hindi ko alam kung naintindihan mo lahat, pero mahal, sa totoo lang, ang saya-saya ko nun. Kahit physics, basta ikaw ang kausap ko.
+          3. 🤷🏻 = kibit balikat daw. Ako: magkakapit balikat? Hanggang ngayon yan pa rin basa ko dyan
 
-          At 'yung 🤷🏻 mo na sabi mo "kibit balikat" daw, akala ko "magkakapit balikat." Sige na, mali ako. Pero para sa akin, 'yun pa rin 'yun. Magkakapit balikat tayo, kahit pagod, kahit puyat.
+          4. 8:30 na, pasimple ako "may naaalala ka po ba?" tas ayun, "Happy monthsarry🤷🏻🤓☝🏻" sabay "almost forgot😓". Okay lang yun, naalala mo naman agad pag tinanong hehe
 
-          Mahal na mahal kita, langga ko.
+          5. Sinabi ko na iniisip ko na kung ano gagawin natin sa anniv natin. 7 months palang tayo pero excited na talaga ako nun
+
+          6. 1am na, pinapaliwanag ko pa rin kung bakit may cos sa W = Fdcosθ. Tinulak natin yung pader, may force or wala? meron, pero may work ba?? sana tanda mo pa sagot
+
+          7. Sabi ko perfect ka na sa reporting nyo. totoo yun
+
+          yun lang. love you langga 🤷🏻🤓☝🏻
         `,
       },
       {
         id: 'birthday-2025', size: 'small', icon: '🎁',
         date: '2025-11-26',
         title: 'your birthday last year',
-        subtitle: '\'yung biscuit',
+        subtitle: 'yung biscuit (sorry po)',
         photos: [],
         note: `
-          Mahal,
+          Ito yung kwento ng birthday mo nung isang taon, from my side.
 
-          Naaalala mo pa ba 'yung birthday mo nung isang taon? Ayaw mo ng handaan, ayaw mo ng kinakantahan. Sabi mo, gusto mo lang ng simpleng araw: magpasalamat kay Lord, tapos okay ka na. Sabi ko naman, kahit normal na araw lang, basta kasama kita.
+          Bago pa dumating yun, sinabi mo na sakin na ayaw mo ng party, ayaw mo kinakantahan, gusto mo lang normal day, magpasalamat kay Lord tapos okay ka na. Sabi ko ako rin naman ganun dati, pero ngayon na kasama na kita mas gusto ko icelebrate with you, kahit normal day lang basta kasama kita. Tas nalaman natin pareho pala tayong Wednesday nag birthday nung taon na yun, twinning hehe.
 
-          Absent pa ako nun. Pero hindi pwedeng hindi kita makita sa birthday mo, kaya bumyahe pa rin ako para habulin kayo. Puno na 'yung chat ko ng mga 🦛 mo at "asan kna." Ang bagal ng biyahe, pero ang bilis ng tibok ng puso ko habang papalapit sa'yo.
+          Nung mismong araw, mga 5 palang binati mo na ako ng good morning para hindi daw ako ma late. Ikaw pa nag gising sakin sa birthday mo HAHAHA. Tapos 11 na, sinabi ko "hindi po pala aku pumasok hihi". Tinanong mo bakit, "basta hihi" lang sagot ko. Ayun nainis ka, "ayaw k sau", "ambot sa nimo". Sorry na po, pero papunta na ako sainyo nun. Ang bagal ng byahe, lagro, fatima, tas puro "asan kna" at "where r uuu" yung chat mo. Sabi mo pa susunduin mo ako. pfpfpffpptpt.
 
-          Naibigay ko 'yung regalo ko. Pero 'yung biscuit na pinakahinihintay mo? Nakalimutan ko. Tapos kinabukasan, nakalimutan ko ulit. Hanggang ngayon nahihiya pa rin ako dun, pero natatawa rin.
+          Naibigay ko yung gift ko, nag thamku ka. Pero yung biscuit. Yung biscuit na pinaka hinihintay mo. Nakalimutan ko. Nasa bahay lang pala. "bukas po talaga lablab promise" sabi ko, tas kinabukasan, "yung biscuittt :((((". Nakalimutan ko ulit. After pa ng ilang araw mo sya nakain. Hanggang ngayon nahihiya pa rin ako dyan HAHAHAHA.
 
-          Nung gabi, pagod ka na at ang dami mo pang gagawin. Kaya tinulungan kita, hanggang sa physics. Sinabi ko pa sa'yo nun, pag nasa iisang bahay na tayo, ako ang magiging katulong mo, "pagsisilbihan po kita." Hindi biro 'yun, mahal.
+          Pag uwi mo ang dami mo pang gagawin, sabaw na sabaw ka na daw ng ilang araw, tas nanghinayang ka pa na natagalan ka sa labas. Sabi ko nag celebrate ka lang, 3 hours lang yun, birthday mo naman. Tinulungan kita mag isip para sa makom nyo, yung tapon basura na may kapalit na school supplies, pati yung suggestion kong "may libreng tubig" HAHAHA. Tapos sinabi ko sayo yung isa sa pinaka totoo kong sinabi: pag tumanda tanda na tayo, pag nasa iisang bahay na tayo, ako yung magiging katulong mo, pagsisilbihan kita. Hindi biro yun, mahal.
 
-          Simple lang 'yung birthday mo nun, gaya ng gusto mo. Pero para sa'kin, isa 'yun sa pinakamasayang araw ko, kasi kasama kita.
+          Nung gabi, sabi mo okay ka na kasi may coke at may pansit batil patong. First time ko marinig yun, sinearch ko pa. Mukha syang masarap talaga.
 
-          Mahal na mahal kita.
+          Simple lang yung birthday mo nun, halos normal day lang, gaya ng gusto mo. Pero masaya ako kasi nakita kita, kahit absent ako, kahit ang layo, kahit nakalimutan ko yung biscuit.
+
+          Ngayon 18 ka na. Sana this time hindi ko na makalimutan yung biscuit. Happy birthday po baby ko, i love you sooo muchhh
         `,
       },
       {
         id: 'm8', size: 'small', icon: '8',
         date: '2025-12-02',
         title: '8th monthsary',
-        subtitle: 'belated pero kakampi',
+        subtitle: 'night sau joker',
         photos: [],
         note: `
-          Mahal,
+          Sorry na po. ayan, una na agad.
 
-          Aaminin ko na: muntik na nating malagpasan 'yung ikawalong buwan natin. Pareho tayong nakatulog, kaya madaling-araw na kinabukasan, habang nagmamadali tayong pumasok, saka lang dumating 'yung "Belated Happy monthsarry" mo. Sagot ko naman, "belaatedd happyy monthsarry pooooo." Belated nga, pero napangiti ako buong biyahe.
+          Yung 8th monthsary natin, nakatulog ako. Yung gabi bago nun nakatulog ako, yung sunod na gabi nakatulog ulit ako. 3am na ako nagigising tas puro "nakatulog ako babyyy sorryyy puuu" yung bungad ko sayo. Kaya ikaw pa naunang bumati, mga 4:40 na habang nagmamadali tayo pumasok, "Belated Happy monthsarry 🫡". Tinanong mo pa kung nakatulog na ba ako sa cr namin HAHAHAHA. hindi po, naliligo lang talaga.
 
-          Ang hirap ng mga araw na 'yun para sa'yo. Ang daming groupings, ang daming kagrupo na puro seen lang, at ikaw na naman 'yung nag-aalala para sa lahat. Gusto ko lang mabawasan 'yung bigat mo, kaya tinulungan kita gumawa ng message sa GC nyo: "mag seen po tayo and mag response." Maliit na bagay, pero gusto kong ako 'yung unang kakampi mo sa lahat ng laban mo.
+          Tapos nung hapon, sabi ko baka makatulog ako, tas sabi ko hindi pa, tas nakatulog nga ako. Pag gising ko puro "hindi kita bati", "wag moko kausapin!", "JOKE TIME", "night sau joker" na yung nasa chat. Deserve ko yun lol.
 
-          Ikaw naman, sabi mo pa, "me lng naman main kaaway and kakampi m." Tama ka. Ikaw 'yung kaaway ko sa asaran, ikaw rin 'yung kakampi ko sa lahat.
+          Pero kinabukasan nag thank you tayo sa isa't isa sa pagiging patient, tas sabi mo "me lng naman main kaaway and kakampi m." Tama ka. Kahit ilang beses kitang naiwan dahil sa antok (hindi ko man control yun :(( ), ikaw pa rin yung kaaway ko sa asaran at kakampi ko sa lahat.
 
-          Nung mga araw ding 'yun, naglaro tayo ng tanungan. Sinabi mo na napapansin mo raw na lumalambot 'yung tingin ko kapag ikaw na 'yung tinitingnan ko. Mahal, hindi mo lang alam. Hindi lang tingin ko 'yung lumalambot, buong ako. At nung pinasalamatan mo ako kasi inilapit kita sa Diyos, gusto ko ring magpasalamat sa Kanya, kasi ikaw 'yung sagot sa dasal na hindi ko nga alam na dinadasal ko pala.
+          I'll try my best po na maging mas better na boyfriend, and matulog nang mas maaga para gising ako pag kailangan mo ako.
 
-          Belated man, ikaw pa rin ang pinakamagandang regalo.
-
-          Mahal na mahal kita, uyab ko.
+          night sayo, from your joker 🃏
         `,
       },
       {
@@ -317,113 +300,89 @@ window.App = window.App || {};
         subtitle: 'can we extend, 4:50 lang',
         photos: [],
         note: `
-          Langga,
+          Miss na kita. Ganun din pakiramdam ko nung 9th monthsary natin, bakasyon pa nun tas magkalayo tayo.
 
-          Siyam na buwan. Bakasyon pa nun, magkalayo tayo, at puro chat at tawag lang ang meron tayo. Naaalala mo 'yung tawag natin nang madaling-araw? Masama ang pakiramdam mo, inaantok na tayong pareho, pero ako 'tong paulit-ulit na "can we extend? 4:50 lang po." Apatnapu't walong minuto 'yun, pero kung ako lang ang masusunod, hindi ko na sana binaba.
+          3am nag call tayo, ikaw nagsasalita tas ako nagtatype lang kasi tulog pa sila lola. Pero kahit chat lang ako, ayoko pa rin ibaba. "can we extend, 4:50 lang po" HAHAHA 48 mins na yun pero kulang pa rin.
 
-          Ilang beses ko rin sinabi nun na "crush na crush kita baby." Siyam na buwan na tayo pero crush pa rin kita. Hanggang ngayon, actually.
+          Sabi mo gusto mo ng hugs pag rainy day kasi malamig. now i know. Kaya in the future pag umuulan tas nasa bahay lang tayo, yayakapin lang kita sa couch buong araw. Tas yung mga cute na clay na nakita mo, iipunin natin at ilalagay sa ref natin.
 
-          Ang dami nating pinangarap nung mga araw na 'yun. Nakakita ka ng mga cute na clay sa reels, sabi ko mag-iipon tayo nyan balang-araw at ilalagay natin sa ref. Sabi ko rin, sana dumating na 'yung araw na magkasama na tayo sa iisang bahay, para malambing na kita nang hindi na lang sa chat. Ang babaw pakinggan, pero mahal, 'yan talaga 'yung mga iniisip ko bago matulog.
+          Kinabukasan pa yung batian natin nun, late na, pero sabi ko "unti nalang mag isang taon na us". 3 months nalang nun. binibilang ko talaga.
 
-          Tapos nung naglaro tayo ng tanungan, sinagot mo ako ng ganito: "u made me happy, angry, sad, excited, and more and still i chose u pa rin po. Wla akong ibang pipiliin kundi ikaw lang." Ilang beses kong binasa 'yun. Parang may humawak sa puso ko at nagsabing, "ayan, sigurado ka na."
-
-          Late na nga 'yung "Happy monthsarry" natin nun, kinabukasan na. Pero ang sabi ko pa, "unti nalang mag isang taon na us." Tatlong buwan na lang nun. Bilang na bilang ko.
-
-          Mahal na mahal kita. Ikaw lang, palagi.
+          crush na crush pa rin kita baby.
         `,
       },
       {
         id: 'm10', size: 'small', icon: '10',
         date: '2026-02-02',
         title: '10th monthsary',
-        subtitle: 'and more more years',
+        subtitle: 'dun kana lng sa crush mo 👍',
         photos: pics('school-1', 'school-3', 'school-silly', 'school-5', 'school-2', 'school-sleepy'),
         note: `
-          Mahal,
+          Ikaw ha. 😠👍
 
-          Sampung buwan. Ang naaalala ko sa umagang 'yun, hinintay kita para sabay tayo. Pagdating mo, "thamku po sa pag intay," sabay "Happy monthsarry po." Inamin ko na nun at aaminin ko ulit: muntik ko nang makalimutan. Pero ikaw, hindi kita makakalimutang hintayin. Kahit kailan.
+          Nung 10th monthsary natin maayos naman lahat. Hinintay kita sa umaga, sabi mo "thamku po sa pag intay" tas "Happy monthsarry po", ako naman umamin na muntik kona makalimutan hehe. Nung gabi, sabi ko unti nalang 1 year na, tas 2 years, tas 3 years, tas many more. Sagot mo "and more more years". Sabi ko pa sana sa anniv natin may gala tayo kahit simple lang, tas hindi ko na napigilan, "you gonna be my wife na hehehehe".
 
-          Malapit na nun 'yung elims nyo sa battle of the bands at kinakabahan ka. Sabi ko sa'yo maganda naman 'yung tugtog nyo, at totoo 'yun. Hindi ko na nasabi nun, pero proud na proud na ako sa'yo kahit hindi pa kayo tumutugtog.
+          Tapos kinwento ko lang naman na yung mga kaklase ko dati naging close kay mama, biglang "kaya ka yata nagiging crush'ed, papansin much", "sus kala mo naman di nagkacrush 😠", "dun kana lng sa kung sino man ung crush mo 👍👍👍👍". HAHAHAHA ang cute mo magselos alam mo ba yun.
 
-          Nung gabi, nagbatian ulit tayo, tapos sabi ko "unti nalang, tas 2 years, tas 3 years, tas many more." Sagot mo, "and more more years." Mahal, 'yung sagot mong 'yun, parang pangako na itinago ko sa bulsa ko. Sabi ko pa, sana sa anniversary natin may gala tayo kahit simple lang, tapos hindi ko na napigilan: "you gonna be my wife na hehehehe."
+          So para malinaw, uulitin ko lang yung sinabi ko nun: ikaw lang mahal ko, ikaw lang crush ko, ikaw lang po ang lahat ko, wala ng iba. Dati pa yung mga yun, wala na akong paki dun.
 
-          Pinag-usapan pa natin 'yung araw na ipapakilala mo ako sa inyo. Sabi ko kakabahan ako pero hindi ako matatakot. Hanggang ngayon, ganun pa rin.
+          And promise, magiging close kayo ni mama. Kakabahan ako pag pinakilala mo na ako sainyo, pero hindi ako matatakot.
 
-          Tapos bigla kang nagselos sa crush ko raw dati: "dun kana lng sa kung sino man ung crush mo👍." HAHAHAHA. Mahal, uulitin ko lang 'yung sinabi ko nun, at uulit-ulitin ko pa habang buhay: "ikaw lang mahal ko ikaw lang crush ko ikaw lang po ang lahat ko, wala ng iba."
-
-          Mahal na mahal kita, baby ko.
+          Kahit mag 👍 ka pa ng sampu, ikaw pa rin. hmp.
         `,
       },
       {
         id: 'm11', size: 'small', icon: '11',
         date: '2026-03-02',
         title: '11th monthsary',
-        subtitle: 'flowers, donuts at alkansya',
+        subtitle: 'totoong flowers na',
         photos: pics('school-7', 'school-6', 'school-8', 'school-4', 'school-12', 'school-14', 'school-9', 'school-10', 'school-11', 'school-13'),
         note: `
-          Baby ko,
+          Yung origami flower na binigay ko dati, ang pangit nung gawa ko HAHAHA. Sabi ko next time gagawa ako ng mas maganda, bouquet pa ng malalaking origami. Sabi mo mas gusto mo daw yun kasi makekeep mo forever, pero in the future gusto mo talaga ng totoong flowers. Sabi ko hindi lang flowers, bibilhan pa kita garden.
 
-          Labing-isang buwan. Nung gabi bago 'yun, nag-usap tayo nang seryoso tungkol sa pagkilos sa bahay. Sinabi mo nang diretso na ayaw mo sa lalaking hindi marunong kumilos, at ako naman, umamin tapos nangako: "trust me po hindi kita bibiguin." Hindi ako nagalit sa tanong mo, mahal. Mas minahal pa nga kita, kasi ibig sabihin, iniisip mo na talaga 'yung bahay natin balang-araw.
+          So nung 11th monthsary natin, flowers and donuts. Totoong flowers na. Ang pangit pa ng umaga mo nun, traffic, nagpa gas pa, takot na takot kang ma late, sabi mo mauna na ako. Sabi ko hintayin kita. Tas pagdating ng 8, "happy monthsarry ☝️🤓 thamku sa flowers and donuts". Sulit lahat.
 
-          Kinaumagahan, ang pangit ng simula ng araw mo. Mabagal 'yung sasakyan, nagpa-gas pa, takot na takot kang ma-late. Sabi mo mauna na ako, pero sabi ko, "hintayin po kita." Tapos binigay ko sa'yo 'yung flowers at donuts. Naaalala mo nung sinabi mong "in the future me want un flowers po tlga"? Hindi ko nakalimutan 'yun. Nung nag-"thamku sa flowers and donuts" ka, para akong nanalo sa lotto.
+          Nung gabi bago nun napag usapan din natin kung marunong ba ako kumilos sa bahay. Inamin ko na minsan tamad din ako, pero sabi ko trust me, lahat ng sinabi ko totoo. Tas nung gabi ng monthsary, may bago kaming automatic washing machine, "aralin mo na yan" sabi mo. Marunong po ako heh, isang click lang naman. (and for once hindi ako nakatulog, nag aayos lang talaga ako ng gamit para sa bagong ref HAHAHA)
 
-          Ang nakakatawa, nung gabi ring 'yun, may bago kaming ref at automatic na washing machine. Sabi mo agad, "aralin mo na yang automatic washing machine nyo." Sabi ko, "marunong po ako heh." Practice na 'yun para sa bahay natin.
+          Yung alkansya natin, sabi mo "mahal i-mark mo po please, gusto ko po organized". Hindi ko pa namamark nun. imamark ko na po promise.
 
-          Tapos 'yung alkansya natin: "mahal i-mark mo po please, gusto ko po organized." Doon ko na-realize na hindi lang tayo nagmamahalan, nag-iipon na rin tayo ng kinabukasan, piso-piso.
-
-          Kinabukasan, tinuruan kita kung paano magdasal: pasasalamat, paghingi ng tawad, tapos hiling. Ang hindi ko nasabi nun, ikaw ang isa sa laging nasa pasasalamat ko.
-
-          Mahal na mahal kita, ga.
+          Lahat ng sinabi ko, totoo. Pati yung garden.
         `,
       },
       {
         id: 'anniversary', size: 'big', icon: '★',
         date: '2026-04-02',
         title: 'our first anniversary',
-        subtitle: 'ang lsm na utang ko',
+        subtitle: 'the website i promised you',
         photos: pics('prom-selfie-1', 'photobooth-2', 'school-7', { src: 'minecraft', caption: 'minecraft dates ⛏️' }),
         note: `
-          Mahal,
+          Ga, ito na po yun. Yung website.
 
-          Ito 'yung sulat na pinakamatagal kong pinag-isipan. Kasi ito 'yung araw na dapat sana pinakamasaya natin, pero alam nating dalawa na hindi ganun ang nangyari.
+          Nung anniversary natin sinabi ko sayo "im making a website for you", tapos ang sagot mo "but u knew i love lsm☹️". Tama ka naman, i knew. Hindi ko lng natapos on time kasi gusto ko kasama lahat ng memories natin, plinano ko na kasi to since first monthsarry pa natin. Kaya sorry po kung ngayong birthday mo na lang to dumating, late na naman ako hehe, pero at least dumating diba.
 
-          Isang taon. Hatinggabi pa lang, nagbatian na tayo: "happy anniversary po," "happy anniversary." Pero bago pa nun, nasaktan na kita. May pinagdaanan ako nung gabing 'yun, at imbes na lumapit ako sa'yo, sinabi kong "pwede pong mamaya na muna," tapos pinaramdam ko pa sa'yo na hindi mo ako maiintindihan. Hindi totoo 'yun, mahal. Ikaw nga 'yung pinakanakakaintindi sa akin.
+          Sabi mo pa nun "lsm arent js for monthsarry ga. i js miss ur lsms for me. because it gives me comfort." Tumatak talaga sakin yun. Sabi ko naman sayo im not a writer, yk me ga, tapos sabi mo "ndi naman expect na sobra ganda mga nisabi mo i js want what u feel man." So yun po ginawa ko dito, hindi to maganda pagkakasulat pero lahat ng nandito totoo, lahat ng nararamdaman ko andito. Pwede mo to balikan kahit kailan, kahit 3am pa, kahit hindi ako agad nakakareply.
 
-          Tapos dumating 'yung mismong araw. Hindi tayo makalabas, masama ang pakiramdam mo, at sinabi mo, "yeah but its our first." Tapos 'yung pinakamasakit basahin: "I was expecting for u to send me long sweet messages because its our anniversary. i'm sad. i really do." Hanggang ngayon, kapag naaalala ko 'yun, parang may kumukurot sa dibdib ko. Isang LSM lang ang hiningi mo, at 'yun pa ang hindi ko naibigay.
+          Natatawa parin ako pag naiisip ko yung gabing naging tayo. Mga 2am na nun, sa IG tinatanong kita kung bakit hindi pa maging tayo, tapos sa messenger sabay tayong nagrereklamo dun sa ate na sobrang bagal sa kozmik HAHAHAHA. Tapos bigla kang "Oo nangaa!!!!!", ako naman "Tayo na po?", tapos ikaw "edi sige". Edi sige talaga ga?? Sabi ko pa "me is masarap tulog ngayon" tas sinabi ko wag na po magreply pero nagreply parin tayo pareho hanggang mag 3 na.
 
-          Sabi mo pa, "lsm arent js for monthsarry ga. i js miss ur lsms for me. because it gives me comfort." Tumatak 'yun sa akin. Kaya nung gabing 'yun, sinabi ko sa'yo na may ginagawa akong website, isang bagay na pwede mong balikan kahit kailan, kung saan nandoon lahat ng nararamdaman ko. Sana dito, mahal, mahanap mo 'yung comfort na hinanap mo nung araw na 'yun.
+          Sinabi ko rin nun "We will stay forever hanggang sa makasal tayo hanggang sa mamatay po tayo haa" at sabi mo yes. Alam ko ayaw mo ng promises kaya hindi ko na to tatawaging promise, sinasabi ko lng ulit kasi ganun parin naman yung plano ko, walang nagbago.
 
-          Ilang araw pagkatapos, ikaw pa ang unang sumulat. Sabi mo, "You're my first in everything ga," at gift daw ako ni Lord kasi "kusa ka pong dumating sa buhay ko. i never asked for it." Mahal, ako dapat ang nagsasabi nun. Ikaw 'yung dumating nang hindi ko hinihingi, at ikaw 'yung hindi ko kayang mawala. Tinapos mo pa sa "Bati na tayo?;)" at doon, parang nakahinga ulit ako.
-
-          Hindi perpekto 'yung una nating anniversary. Pero doon ko natutunan na hindi tayo 'yung klase ng dalawang tao na sumusuko. Nag-aaway tayo, nagpapatawaran, at pinipili pa rin natin ang isa't isa. Sabi ko nun, "hinding hindi din ako susuko sa atin." Totoo pa rin 'yun ngayon, at mas totoo pa bukas.
-
-          Kaya heto, isang mahabang sulat. Late man, pero buong puso. Salamat sa unang taon, at sa lahat ng susunod pa.
-
-          Bati na tayo? :))
-
-          Mahal na mahal na mahal kita, langga.
+          So happy anniversary po, late nga lang. 🦛
         `,
       },
       {
         id: 'm13', size: 'small', icon: '13',
         date: '2026-05-02',
         title: '13th monthsary',
-        subtitle: 'review buddy',
+        subtitle: 'teacher janver\'s student',
         photos: [],
         note: `
-          Mahal,
+          "sorry teacher janver" HAHAHAHA. Yan yung tawag mo sakin nung nirereview kita sa number system, kasi sabi ko basics muna tayo kahit isang week, integers, rational, irrational, tapos ikaw nagmamadali na talga.
 
-          Naaalala mo pa ba ang ika-labintatlong buwan natin? Unang monthsary natin pagkatapos ng isang taon, at ang ginagawa natin… nagre-review. HAHAHA. Dalawang oras kada araw ang usapan natin, at ako 'yung naging teacher mo. Rational, irrational, bakit 1/9 ang 0.111… Ikaw naman, puro "🫩".
+          Gusto mo pa nga 4 hrs, 2 hrs math tapos 2 hrs science, kasi "3mos nalang ksi" daw. Sabi mo pa magrereview ka nalang mag isa, eh syempre hindi ako papayag, sabi ko "no babby, sasabayan kita". Typo pa yung babby lol pero seryoso ako dun.
 
-          Pero tandang-tanda ko nung sinabi mong "3mos nalang ksi," na parang nauubusan ka na ng oras, at mag-isa ka na lang daw magre-review. Sabi ko, "no babby, sasabayan kita." Hindi mo siguro napansin, pero ang saya-saya ko nun. Kasi kahit pagod, kahit antok, kasama kita, kahit numbers lang ang pinag-uusapan natin.
+          Tapos pagdating ng hapon biglang nasa pampanga ka na pala, "MAKKITA KO NA IVOS" all caps pa, may sb19 pa. Tinanong mo ako "magiging kasing galing naba kita" sabi ko "opo baka mas better pa". Hindi ko yun sinabi para lng gumaan loob mo ha, practice lang talaga yan, natuto lng naman ako kasi matagal ko na ginagawa. Kaya mo yan ga, matalino ka, ikaw lang ayaw maniwala.
 
-          Pagpatak ng hatinggabi, nagpadala ako ng mahabang message. Nag-sorry ako sa bawat araw na nakukulitan ka sa'kin, at nagpasalamat kasi pinipili mo pa rin ako araw-araw. Totoo lahat 'yun, hanggang ngayon.
-
-          Kinabukasan, biglaan kang nasa Pampanga, at makikita mo ang IV of Spades at SB19. Ang saya-saya mo sa chat, at masaya na rin ako kahit malayo. Tapos tinanong mo ako, "magiging kasing galing naba kita?" Sabi ko, "opo baka mas better pa." Hindi 'yun bola, mahal. Naniniwala talaga ako sa'yo. Minsan mas naniniwala pa ako sa'yo kaysa sa sarili ko.
-
-          "Enjoy now, review later," sabi mo. Kung alam mo lang: kahit habambuhay pa tayong mag-review, basta ikaw ang kasama ko, ayos lang sa'kin.
-
-          Mahal na mahal kita, estudyante ko.
+          Enjoy now review later sabi mo, okay po. Pero may review parin tayo mamaya ha hehe
         `,
       },
       {
@@ -432,73 +391,65 @@ window.App = window.App || {};
         title: 'late night calls',
         photos: pics({ src: 'call-1', caption: 'study call' }, { src: 'call-study', caption: 'math with you 😂' }),
         note: `
-          Kahit gaano kabusy 'yung araw, isang call lang sa'yo, ayos na lahat. Kahit math lang pinag-uusapan natin.
+          Kahit gaano kabusy yung araw, isang call lng sayo ok na lahat. Kahit math lng pinag uusapan natin HAHAHA
         `,
       },
       {
         id: 'm14', size: 'small', icon: '14',
         date: '2026-06-02',
         title: '14th monthsary',
-        subtitle: 'the belated one',
+        subtitle: 'ecclesiastes 3:11',
         photos: [],
         note: `
-          Mahal,
+          Okay aaminin ko na, inistalk talaga kita dati. Alam mo na siguro pero dito ko na sasabihin ng buo.
 
-          Aaminin ko na: nakalimutan natin 'to. Pareho tayo. Kinabukasan ko na lang na-type ang "happy belated monthsarry po :((" na may kasamang sad face, kasi nahiya talaga ako. Sagot mo, "1 year and 2 months," tapos sabi mo, "we should alwayz pray for every monthsarry natin." Hanggang ngayon, tumatak sa'kin 'yun.
+          Nung monthsary natin na yun kinabukasan ko na nabati "happy belated monthsarry po :((". Tapos sabi mo "makakalimutan nalang tlga natin isa't isa", eh sabi ko kahit magka alzheimers pa ako matatandaan kita no matter what, tapos ikaw "over naman sa alzheimers" HAHAHAHA. Makakalimutin lang talaga tayo pareho, pero hindi sa isa't isa.
 
-          Pero kung babalikan ko, hindi naman natin nakalimutan ang isa't isa nung mga araw na 'yun. Isang araw bago, nagpagupit ka. Ako naman, ginagabayan ka sa chat kung saan ang mga salon, "left or right dun sa cinnabon," kahit hindi mo makita 'yung mga pinapadala kong pictures. HAHAHA. Nung masaya ka na sa buhok mo, sabi ko, "im happy that my babyy is happy." Ganun lang ako kadaling pasayahin: makita lang kitang masaya.
+          Tapos napunta tayo sa favorite verse mo, Eclesiastes 3:11. Ang di mo alam yun yung una kong nabasa sa bio mo nung inistalk kita, kaya pala bumenta sakin. Kabisado ko pa nga yung Eclesiastes 3 kasi pinapamemorize samin sa KNC dati. Nung una kong nabasa kala ko sinasabi mo lng na maganda ka HAHAHAH sorry ga. Sabi mo "stalker ka😒", opo guilty po.
 
-          Nung mismong araw, nag-pretest ka at sabi mo, "ndi ko yata maipapasa." Ang sakit marinig nun, mahal. Gusto kong akuin lahat ng kaba mo. Kaya nag-Google Meet tayo at in-explain ko ulit 'yung problem. Nainis ka pa nga sa'kin nang konti, tapos nag-sorry ka agad. Pero wala ka namang kasalanan.
+          Pero tama ka naman din eh. Isang araw bago nun nagpagupit ka, ilang beses pa kita tinuro kung saan yung mga salon, "left or right dun sa cinnabon", tapos sobrang saya mo sa buhok mo pagkatapos. im happy that my babyy is happy, yun lang talaga yun.
 
-          Gabi na, nagsagot tayo ng mga quiz sa IG, at sinabi ko sa'yo na ikaw ang pinakamaganda para sa'kin, "everytime no matter what happens," at ipagtatanggol kita kahit anong mangyari. Hanggang ngayon, wala akong binawi diyan.
+          Sabi mo din "we should alwayz pray for every monthsarry natin". Sige po, kahit makalimutan natin yung date, hindi natin kakalimutan magpasalamat sa Kanya.
 
-          Belated man ang bati, hindi kailanman belated ang pagmamahal ko.
-
-          Mahal na mahal kita.
+          Ikaw yung maganda dun sa talata, final answer na po.
         `,
       },
       {
         id: 'm15', size: 'small', icon: '15',
         date: '2026-07-02',
         title: '15th monthsary',
-        subtitle: 'happy monthsarey',
+        subtitle: 'the girl who wakes me up',
         photos: [],
         note: `
-          Langga,
+          Ikaw yung alarm ko. Hindi yung sa phone, ikaw talaga.
 
-          Ang ika-labinlimang buwan natin, hindi 'yun ang pinakamasaya. Alam nating dalawa 'yan. Grade 12 na tayo nun, puro performance task, research, plates. Pagod ka, pagod ako. Tapos ikaw pa ang tumatawag sa'kin tuwing umaga para lang magising ako at makasabay kita papasok. At ako… ilang beses akong hindi nagising. Ilang beses akong nangako tapos nakatulog.
+          Araw araw mo ako tinatawagan para lng magising ako at makasabay kita papasok, minsan 4 palang. Tapos ako, ilang beses hindi nagising kahit sinabi ko gigising ako. Nagpapagising pa nga ako kay mama minsan wala parin. Alam ko nakakapagod yun sayo ga, sinabi mo rin naman sakin, kaya sorry po talaga.
 
-          Nung araw mismo, ikaw pa ang nakaalala. "monthsarry btw," sabi mo. Ang reply ko? "happy monthsarey." May typo pa. HAHAHA. Tapos ikaw, "it's always the monthsarry, lol yay." Natatawa ako ngayon, pero nung araw na 'yun, ang bigat ng dibdib ko.
+          Medyo mahirap yung mga araw na yun para satin pareho, grade 12 na, research, puro gawa. Pero may sinabi ka na hindi ko makalimutan, "sa kahit anong pagkakataon, pangyayari, o pagtatalo, mahal pa rin kita." Ilang beses ko binasa yun.
 
-          Kinagabihan, nagsulat ka ng mahahabang message. Binasa ko lahat. At sa gitna ng lahat ng sakit, may isang linya na hindi ko makakalimutan: "sa kahit anong pagkakataon, pangyayari, o pagtatalo, mahal pa rin kita." Mahal, ilang beses kong binasa 'yun. Parang hindi ko deserve, pero ibinigay mo pa rin.
+          Doon ko rin narealize na magkaiba pala tayo ng love. Sayo letters, sweet messages, words na nagpapagaan ng araw mo. Ako puro gawa, akala ko sapat na yun. Kaya eto na po ako, nag aaral magsulat.
 
-          Ilang araw lang pagkatapos, may na-realize ako. Magkaiba pala tayo ng paraan ng pagmamahal. Ikaw, sa letters, sa sweet messages, sa mga salitang nagpapagaan ng araw mo. Kaya sinabi ko sa'yo na gusto kong matuto. Ngayon, heto ako, nagsusulat sa'yo.
-
-          Salamat sa bawat tawag tuwing umaga, kahit nakakapagod na. Salamat kasi hindi mo ako binitawan nung pinakamahirap akong mahalin.
-
-          Mahal na mahal kita, at gusto pa rin kitang makasama habambuhay.
+          Hindi na ako mangangako kasi alam ko ayaw mo na ng pangako. Gagawin ko nalang. Pero kung nagising ako ng maaga bukas, ako naman tatawag sayo. Sana lng talaga magising ako HAHAHA
         `,
       },
       {
         id: 'm16', size: 'small', icon: '16',
         date: '2026-08-02',
         title: '16th monthsary',
-        subtitle: 'upcat weekend',
+        subtitle: 'upcat weekend, both of us',
         photos: [],
         note: `
-          Mahal,
+          Yung UPCAT weekend natin, ikaw nauna.
 
-          Ang ika-labing-anim na buwan natin, hindi natin naalala. Pareho. Apat na araw pa ang lumipas bago ka biglang nag-chat ng "GAGI BABA HAPPY MONTHSARRY 😭" habang seryoso tayong nag-uusap. Sabi ko, "i also forgot 😞 upcat kasi babaaa." At totoo naman. Kasi ang weekend na 'yun, UPCAT natin.
+          Gabi bago yung test mo sabi ko kalimutan mo muna yung upcat, mag pray ka lng. Tapos paglabas mo ang sinabi mo "Salamat sa Diyos nang marami." Doon palang proud na proud na ako sayo baby.
 
-          Ikaw ang nauna. Gabi bago ang test mo, sabi ko kalimutan mo muna ang UPCAT at magpasalamat ka lang sa Diyos. Paulit-ulit kitang ipinagdasal. Paglabas mo, "Salamat sa Diyos nang marami." Doon pa lang, parang pumasa na rin ako.
+          Tapos kakatapos mo lang mag take pero ako agad iniisip mo. "BABU GOODLICK SAU BUKAS PRAMIS KAYA MO YANNNNN LEGIT LEGIT" goodlick pa HAHAHAHA. Kinabukasan habang papasok ako sunod sunod naman "U CAN DO IT BABAB !" tas "CHOODLUCCKKK MY BABAB!". You don't know how much nakatulong yun sakin nung araw na yun.
 
-          Kinabukasan, ako naman. Madaling-araw pa lang, may message ka na: "Mahal kita, at alam kong alam mo 'yan ga… mahal kita nang buong puso ko." Tapos buong umaga, "U CAN DO IT BABAB!" at "CHOODLUCCKKK MY BABAB!" Mahal, hindi mo alam kung gaano kalakas ang loob ko pagpasok ko nun. Parang may dala akong cheering squad sa bulsa.
+          Paglabas ko ang lakas ng ulan, wala akong payong, kaya nilakad ko nalang hanggang oblation lol. Basang basa ako tapos ikaw "haluh nakita mo si oble". Priorities ga HAHAHA. Pero bago pa yun ang dami mo nang "ME PROUD OF U BABA" all caps, kaya okay lng mabasa.
 
-          Paglabas ko, ang lakas ng ulan, wala akong payong, at naglakad ako hanggang Oble. Basang-basa. Pero sunod-sunod ang "ME PROUD OF U BABA" mo, at hindi ko na ramdam ang lamig. Pagkauwi ko, ikaw naman ang gusto kong tulungan sa research mo, 'yung bahay kubo. Kasi ganun tayo: halinhinan sa pagbubuhat sa isa't isa.
+          Ilang araw after, habang seryoso tayong nag uusap bigla kang "GAGI BABA HAPPY MONTHSARRY 😭" kasi pareho pala nating nakalimutan. upcat kasi babaaa. Valid naman diba.
 
-          Nakalimutan man natin ang monthsary, hindi natin nakalimutang maging magkakampi.
-
-          Mahal na mahal kita, babab ko.
+          ME PROUD OF U DIN BABA!!!!
         `,
       },
       {
@@ -508,61 +459,55 @@ window.App = window.App || {};
         subtitle: 'comfort means listening',
         photos: [],
         note: `
-          Baby ko,
+          Hindi po ako tampo nun ha, promise. Kahit ilang beses mo pa tinanong.
 
-          Ang ika-labimpitong buwan natin, ikaw ang unang nakaalala, ilang araw pa bago dumating. "wed is our monthsarry 😭," sabi mo, tapos "happy 1 year and 5 months in advance." Sabi mo pa, "parehas tayong makakalimutin HAHAHAHAH… nakahanap ng katapat." Tawang-tawa ako, kasi totoo.
+          Ikaw pa yung nakaalala bago dumating yung monthsary natin, "wed is our monthsarry 😭", may happy 1 year and 5 months in advance pa. Gusto ko sana mag uptown tayo after ng lakad nyo, pero may form 137 ka pang ipapasa tas may training pa. Sabi ko okay lng, hihintayin parin kita sa kozmik. Tapos ikaw "r u tampo", "tingin ng hindi tampo", hanggang sa napangiti nalang ako, tas sabi mo ngiti ko daw parang alden richards. Sige na nga tatanggapin ko na yan.
 
-          Gusto kong mag-celebrate tayo nun. Nag-aya pa ako sa Uptown. Pero dumating ang training mo, ang exams, ang contest. Medyo nalungkot ako, at nagkatampuhan pa tayo. Pero sinabi ko rin sa'yo nung gabing 'yun, at gusto kong ulitin dito: "lagi naman kita hihintayin sa kozmik, or kung saan man." Totoo pa rin 'yun, mahal. Kahit saan, kahit gaano katagal.
+          Pero may isang sinabi ka nung linggong yun na gusto ko talagang tandaan, "sometimes comfort means listening." Ang dami mong iniisip nun, review, collab, applications, tapos ako sumasagot agad ng solution, ng mga practical na bagay. Akala ko kasi tumutulong ako. Hindi pala yun yung kailangan mo, kailangan mo lang ng nakikinig.
 
-          Nung mismong araw, pagod na pagod ako. Nakatulog pa ako sa bus pauwi. Pagbukas ko ng phone, "happy monthsarry" mo ang sinagot ko. Pero alam kong mabigat ang loob mo nun. Ang dami mong iniisip: review, collab, applications. At ako, imbes na makinig, puro solusyon ang ibinibigay ko.
+          Hindi pa ako magaling dyan ga, alam mo yan. Pero tinatry ko na, pag nagkwekwento ka pinipigilan ko na sarili ko magbigay agad ng opinion.
 
-          Doon mo ako tinuruan ng isang bagay na dala-dala ko hanggang ngayon: "sometimes comfort means listening." Mahal, parang may bumukas sa utak ko nung nabasa ko 'yun. Hindi mo kailangan ng boyfriend na laging may sagot. Kailangan mo ng taong nandiyan, nakikinig, at hindi ka iiwang mag-isa.
-
-          Hindi ko pa rin perpektong nagagawa. Pero sinusubukan ko, araw-araw, dahil sa'yo.
-
-          Mahal na mahal kita, at makikinig ako, palagi.
+          Kaya next time na marami kang iniisip, kwento ka lang. Hindi ako sasabat, tatango lang ako. Pero kung gusto mo ng alden richards na ngiti, available din po yan.
         `,
       },
       {
         id: 'm18', size: 'small', icon: '18',
         date: '2026-10-02',
         title: '18th monthsary',
-        subtitle: 'since grade 7',
+        subtitle: 'hindi pangit yung gawa mo',
         photos: [],
         note: `
-          Mahal,
+          Ang ganda ng mata mo nung naka mascara ka, sinabi ko yun sayo. Tapos ang sagot mo, panakot sa daga daw. Grabe ka sa sarili mo ga.
 
-          Ang ika-labingwalong buwan natin, ikaw na naman ang nakaalala, belated pa. Makalipas ang ilang araw, madaling-araw, tulog na ako, nung nag-chat ka: "Good night ga, belated happy monthsarry. i hope you know how much i love you." Tapos sunod-sunod: isang taon at anim na buwan na raw tayo, "funny we're still here after all what happened," at "sana tayo po sa huli." Paggising ko, binasa ko lahat. Mahal, ang swerte ko.
+          Tapos sabi ko lumabas yung pangil mo, "di yan pangil besh" HAHAHAHA okay po sorry.
 
-          Pero bago pa nun, ang dami nang nangyari. Isang araw bago ang monthsary, hinintay kita sa Kozmik, kahit wala ka sa mood. Stressed ka sa pitong plates, at sabi mo baka hindi para sa'yo ang archi. Sabi ko, hindi pangit ang gawa mo. Hindi 'yun pampalubag-loob. Totoo 'yun.
+          Ganyan ka kasi lagi, ang hirap mong iconvince about sa sarili mo. Isang araw bago nun stressed ka sa pitong plates, wala ka pa daw natatapos kahit isa, sabi mo pa baka hindi para sayo yung archi. Sabi ko hindi pangit yung gawa mo, at hindi ko yun sinabi para lng tumahan ka. Ngayon ka palang nag plaplates, yung iba matagal na nagdodrawing, syempre may maikukumpara ka. Pero ikaw yung umuulit ng umuulit kahit pagod na pagod na.
 
-          Kinagabihan, may inamin ako: Grade 7 pa lang, may "liking" na ako sa'yo. Hindi pa crush, pero "you look beautiful to me" na. Nagkalkal ka pa ng lumang pictures at nagtawanan tayo sa mga cringe nating posts noon.
+          Tapos kinagat ka pa ni ccino sa left hand mo, at isa sa unang sinabi mo "paano ako gagawa ng plates". Grabe nakagat ka na plates parin iniisip mo. Ako naman "bakit left hand pa 😭", sobrang nag aalala talaga ako nun.
 
-          Nung mismong araw, nag-makeup ka, at hindi ko mapigilang sabihing ang ganda ng mga mata mo. Tapos ilang oras lang, kinagat ka ni Ccino sa kaliwang kamay. Ang bilis ng tibok ng puso ko nun. Gusto kong tumakbo papunta sa'yo. Ang nagawa ko lang, sabihin na parang tusok lang 'yan sa daliri, na magdasal ka, at nandito lang ako.
+          Sabi mo din sakin nakakapag cope ka lang pag natatawa ka at nakakapag joke ka. Kaya sige, joke ako ng joke. Basta tandaan mo, proud ako sayo sa bawat plate na inulit mo.
 
-          Sabi mo, mahaba ang pasensya natin sa isa't isa dahil Diyos ang sentro natin. Tama ka, mahal. Doon ako kumakapit.
-
-          Mahal na mahal kita, mula noon hanggang sa huli.
+          Tapos ilang araw after, 2am na, sabi mo "sana tayo po sa huli". Ga, tayo po. Hindi na kailangan ng sana.
         `,
       },
       {
         id: 'm19', size: 'small', icon: '19',
         date: '2026-11-02',
         title: '19th monthsary',
-        subtitle: 'my lalove',
+        subtitle: 'telekinesis',
         photos: [],
         note: `
-          Langga,
+          Telekinesis daw gusto mong superpower. Para lang daw maangas HAHAHAHA.
 
-          Ang ika-labinsiyam na buwan natin, nakalimutan na naman natin. Mahigit isang linggo na ang lumipas nung madaling-araw mong sabihing, "monthsarry po, ga. 🦛" Ang sagot ko lang, "sorry, we forgot." Ang tipid ko, no? Kaya babawi ako rito.
+          Us time natin yun, mga 2am na. Sabi mo gusto mo kahit tinitignan mo lang kaya mo pagalawin, tapos sabi ko "yung ginawa mo sakin no, tinignan mo lang tas gumalaw na puso ko". "cringey ka" agad sagot mo. Tapos "crush mo na'ko dati pa ayaw pa aminin". Hindi nga po, nagagandahan lang ako sayo since g7. Okay sige, konti lang.
 
-          Galing tayo noon sa mga linggong ang bigat. Pero naaalala mo ba 'yung gabi bago ang monthsary? Nag-us time tayo. Tinanong kita kung anong superpower ang gusto mo. Tapos tinanong mo ako kung saang parte ka ba talaga maganda. Kaya isa-isa kong sinabi: ang kissable mong labi, ang kapal at hugis ng kilay mo, ang hugis ng mga mata mo, ang dami mong dimples, at ang ilong mong maliit at cute. Hindi ko 'yun inimbento sa oras na 'yun, mahal. Matagal ko nang pinagmamasdan.
+          Tapos tinanong mo kung saang part ka ba maganda. Uulitin ko dito para may copy ka: yung shape ng mata mo, yung kilay mo na makapal tas ang ganda ng shape, yung lips mo na kissable hehe, yung dami ng dimples mo, tapos yung ilong mo na maliit at cute. Hindi yan pambobola, ikaw lng talaga nagsasabing hindi ka maganda.
 
-          Kinabukasan, nalunod ka sa plates. Foundation plan, measurements na ayaw sumakto, halos walang tulog. Nagkainisan pa tayo kasi hindi ko alam kung paano ka tutulungan. Pero sa huli, sinabi kong ako na ang gagawa ng file at ise-send ko sa'yo para ikaw na lang ang magpa-print. Gabi na, nag-chat ka, "paano kung miss na kita ngayon," at sabi ko, "miss na miss na rin kita ga." Nung natakot ka na baka mapagod ako at maghanap ng iba, sinabi ko, "never ko naman maiisip gawin yun." Uulitin ko 'yan habambuhay.
+          Kinabukasan stressed ka sa plates, sabi ko ako na gagawa sa autocad tapos isesend ko sayo yung file para ikaw nalang magpaprint. Gabi na nung sinabi mo "ej paano kung miss na kita ngayon", "bukas", "at magpakailanman", tapos ako "to be honets miss na miss na rin kita". honets. Nakakahiya HAHAHAHA.
 
-          Kahit ilang monthsary pa ang makalimutan natin, hindi kita makakalimutang piliin.
+          Sabi mo din natatakot ka baka mapagod ako tas maghanap ng iba. Never ko maiisip yun ga.
 
-          Mahal na mahal kita, my lalove.
+          Pinky promise ulit, kahit ilang beses mo pa itanong.
         `,
       },
       {
@@ -576,35 +521,35 @@ window.App = window.App || {};
     // The long letter (birthday finale). Blank line = new paragraph.
     // [photo: name] on its own line puts a photo between paragraphs.
     letter: {
-      greeting: 'Mahal ko,',
+      greeting: 'Babaaa ko,',
       body: `
-          Happy birthday, mahal ko. Eighteen ka na. Sabi mo dati, pag eighteen ka na, pwede ka nang makulong. Kaya behave ka na ha. Charot.
+          HAPPY BIRTHDAY!!!! 18 ka na po. Sabi mo dati pag 18 ka na pwede ka na makulong, kaya behave na po ha HAHAHAHA.
 
-          Alam kong ayaw mo ng handaan, ayaw mong kinakantahan, at sapat na sa'yo ang magpasalamat kay Lord. Kaya hindi kita kakantahan. Pero hayaan mo akong magpasalamat din, kasi sa lahat ng binigay sa'kin ng Diyos, ikaw ang pinakamahalaga.
+          Binati kita 11:15 palang tapos dalawang beses mo akong sinabihan ng "dko pa birthday" 🦛. Sorry na po, excited lang. Tapos ilang minuto bago nun sinesermonan mo pa ako kasi ang hirap ko gisingin, parang kailangan pa daw akong bugbugin para magising. Ikaw lng talaga nakakaalam nyan sakin.
 
           [photo: prom-selfie-1]
 
-          Minsan naiisip ko pa rin 'yung simula. 'Yung pag-ignore ko sa'yo nung tinanong mo 'yung Rubik's cube ko nung MAPEH, na pinagsisihan ko agad. 'Yung mga araw na nakikita kitang tumitingin, tapos bigla kang nawala, at natakot akong baka huli na. 'Yung alas-siyete pa lang, pinag-iisipan ko na kung isesend ko ba 'yung "hello." First confession ko 'yun, mahal. Ikaw lang.
+          Alam ko ayaw mo ng party, ayaw mo kinakantahan, magpasalamat lang daw kay Lord okay na. Kaya hindi kita kakantahan, ito nalang, yung pinakamahabang LSM ko. Pasensya na sa grammar hehe.
 
-          Hindi ko alam na sa kabilang dulo, inaapoy ka pala ng lagnat. Na nung nakita mo 'yung pfp ko, parang nawala na lang daw bigla. Na matagal mo na pala akong crush, kahit akala mo wala kang pag-asa. "Okay, first of all i like you rin." Hanggang ngayon, 'yun pa rin ang pinakamagandang reply na natanggap ko.
+          Minsan naiisip ko parin yung simula. Yung inignore kita nung tinanong mo yung rubiks ko nung MAPEH, pinagsisihan ko talaga yun. Yung 7 palang nag iisip na ako kung isesend ko ba yung "hello". First confession ko yun ga, hindi ko alam na may lagnat ka pala nun tapos nawala daw nung nakita mo pfp ko. "Okay, first of all i like you rin." Ang dami kong binasang chats natin para dito pero yun parin yung paborito ko. Boss pa tawag mo sakin nun, boss sunget pa minsan, kasi parang nag uutos daw ako mag chat HAHAHA.
 
-          Tapos dumating 'yung picture natin na ginawa mong bookmark. 'Yung prom na "next year" pa sana. 'Yung madaling araw na "Oo nangaa!!!!!" At 'yung unang anniversary natin.
+          Sinamahan mo pa ako sa clinic nung sumakit tyan ko, nakakahiya pero salamat. Nung prom sobrang sakit ng paa mo tas sabi mo "Me sa'yo magpapahinga‼️". Sabi mo din nun next year mo pa masasagot, sabi ko I'll wait. Tapos ilang buwan lang pala. Hindi ako nagrereklamo ha hehe.
 
-          Pero hindi lang 'yung malalaking araw ang mahal ko sa'tin. Mahal ko 'yung maliliit. 'Yung "Good morning po, gising na para ndi ka po ma-late" mo, at 'yung pagtawag mo araw-araw para lang magising ako, kahit alam kong napapagod ka rin. 'Yung libo-libong 🦛 mo sa chat. 'Yung "lablab," "babu," "mahay qu." 'Yung tambay sa Kozmik, 'yung sabay nating pag-uwi, 'yung Roblox at Minecraft natin. 'Yung "kumain ka na po?" ko na paulit-ulit kasi lagi mong nilalaktawan 'yung breakfast. 'Yung "BABU GOODLICK SAU BUKAS PRAMIS KAYA MO YANNNNN" mo bago ang UPCAT ko, kahit kakatapos mo lang din mag-take.
+          Tapos yung mga araw araw natin. Tambay sa kozmik tas uwi, review sa gmeet, yung libo libong 🦛 mo sa chat. Tinanong mo pa dati kung pwede ba mag alaga ng hippo sa bahay. Hindi pa kita mabibilhan ng totoong hippo pero yung green na kotse na may hippo na stuff toys sa likod, nasa plano parin po yan. Pati palawan, sabi ko dadalhin kita dun, ipon lang tayo.
 
           [photo: photobooth-2]
 
-          Sabi mo minsan, hindi lang pang-monthsary ang LSM, na nami-miss mo 'yung mga LSM ko kasi binibigyan ka nila ng comfort. Kaya ito, mahal. Ang pinakamahaba ko. Sana maging comfort mo 'to, lalo na sa mga araw na hindi ako agad nakakareply.
+          Ang dami ko na rin tawag sayo, baba, babu, babi, bebi, langga, lablab, uyab, girlfriend, bestfriend, etc. Kahit ano dyan basta ikaw.
 
-          Hindi naging madali lahat. Pareho tayong nasaktan, pareho tayong nagkamali, at may mga gabing pareho tayong umiyak. Pero sa bawat away, pinipili pa rin natin ang isa't isa. Natutunan ko sa'yo na sa pagmamahal, hindi lahat ng gusto ko masusunod, at okay lang 'yun. Dahil sa'yo, lumaki ako bilang tao. At ikaw ang nagsabing dapat ipag-pray natin ang bawat monthsary natin, kaya kasama ka sa bawat dasal ko.
+          Hindi naman lagi madali, alam natin pareho. May mga araw na pareho tayong pagod, may mga tampuhan, may mga gabing umiiyak tayo. Pero andito parin tayo, at sabi mo nga all thanks to Him, it's still us.
 
-          Kaya ngayong birthday mo, ito ang mga hiling ko para sa'yo: Sana maging masaya ka, hindi lang ngayon kundi araw-araw. Sana makita mo ang sarili mo kung paano kita nakikita: maganda, matalino, mabait, at mahal na mahal ng Diyos. Sana matupad lahat ng pangarap mo. At sana hindi mo kailanman maramdaman na mag-isa ka, kasi hindi ka mag-isa. Andito lang ako.
+          Kaya ito mga wish ko para sayo. Sana maging masaya ka hindi lang ngayon kundi araw araw. Sana makapasa ka sa lahat ng inaapplyan mo at matapos mo lahat ng plates mo, kaya mo yan kahit sabi mo skill issue. Sana makita mo sarili mo kung paano kita nakikita, kasi yan talaga pinakamahirap sayo, lagi mong binababa sarili mo. Maganda ka, matalino ka, mabait ka, at mahal ka ng Diyos. At ako rin syempre.
 
-          At ito ang pangako ko, pareho pa rin nung gabing naging tayo: hanggang sa makasal tayo, hanggang sa tumanda tayo, hanggang dulo. Ikaw ang una kong girlfriend, at ikaw rin ang gusto kong huli. Pag nasa iisang bahay na tayo, ako ang magiging katulong mo, at pagsisilbihan kita. Ipagdadasal kita araw-araw.
+          Sabi ko sayo dati ikaw yung una at I want huling girlfriend ko na makakasama ko habang buhay. Ganun parin po. Hanggang sa makasal tayo, hanggang sa tumanda tayo, ipagdadasal kita araw araw.
 
-          Salamat sa Diyos at naglakas-loob akong mag-"hello." At salamat sa'yo, kasi sinagot mo.
+          Happy birthday ulit baba. Ngayon birthday mo na talaga hehe. I love you sooo muchhh
         `,
-      signoff: 'Sayong-sayo lang,',
+      signoff: 'Sayo lang po forever,',
       signature: 'JO',
     },
   };

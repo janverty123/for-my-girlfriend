@@ -66,6 +66,7 @@
       hop();
       say(cfg.frog.correct, 2200);
       set.classList.add('opened');
+      try { sessionStorage.setItem('unlocked', '1'); } catch (err) {} // lets memories.html open
       celebrate();
     } else {
       again(set, 'shake', 500);

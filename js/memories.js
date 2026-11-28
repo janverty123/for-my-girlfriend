@@ -300,6 +300,7 @@
       <article class="fade-in">
         <div class="stop-head"><a class="chip-btn" href="#path">← our path</a><span class="stop-count">${i + 1} / ${stops.length}</span></div>
         <h1 class="title-big">${esc(s.title)}</h1>
+        ${s.subtitle ? `<p class="sub">${esc(s.subtitle)}</p>` : ''}
         ${s.photos.length ? photoGrid(s.photos, 'stop') : ''}
         <div class="paper${s.date ? ' has-cal' : ''}">${calTag(s.date)}${paras(s.note).map(p => `<p>${esc(p)}</p>`).join('')}</div>
         <nav class="stop-nav">

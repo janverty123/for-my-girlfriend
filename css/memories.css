@@ -82,10 +82,12 @@ body.mem { min-height: 100vh; }
   border-left: 5px dotted var(--g500); transform: translateX(-50%);
 }
 .path li { position: relative; display: flex; margin: 0 0 22px; }
-.path li:nth-child(odd) { justify-content: flex-start; padding-right: 50%; }
-.path li:nth-child(even) { justify-content: flex-end; padding-left: 50%; }
-.path li:nth-child(odd) .stop { margin-right: -38px; flex-direction: row-reverse; text-align: right; }
-.path li:nth-child(even) .stop { margin-left: -38px; }
+.path li:nth-child(odd) { justify-content: flex-end; padding-right: 50%; }
+.path li:nth-child(even) { justify-content: flex-start; padding-left: 50%; }
+.path li:nth-child(odd) .stop { margin-right: calc(var(--pw) / -2); flex-direction: row-reverse; text-align: right; }
+.path li:nth-child(even) .stop { margin-left: calc(var(--pw) / -2); }
+.stop { --pw: 76px; } .stop.small { --pw: 56px; } .stop.finale { --pw: 92px; }
+.pad { z-index: 1; }
 
 .stop {
   position: relative; display: flex; align-items: center; gap: 10px;
@@ -207,8 +209,7 @@ body.mem { min-height: 100vh; }
   .view-root { padding-top: 78px; }
   .together { font-size: 11px; }
   .brand { font-size: 20px; }
-  .path li:nth-child(odd) .stop { margin-right: -28px; }
-  .path li:nth-child(even) .stop { margin-left: -28px; }
+  .stop { --pw: 62px; } .stop.small { --pw: 48px; } .stop.finale { --pw: 76px; }
   .stop .label { max-width: 140px; padding: 5px 9px 6px; }
   .stop .label b { font-size: 16px; }
   .stop.small .pad { width: 48px; height: 48px; font-size: 19px; }

@@ -84,13 +84,14 @@
     { html: sticker('st-star'), w: 40, h: 40 }, { html: TREE, w: 66, h: 78, sway: 1 }, { html: sticker('st-pear'), w: 44, h: 44 },
   ];
   // smooth curve through points (Catmull-Rom to cubic Bezier)
-  const smooth = p => {
-    let d = `M${p[0].x},${p[0].y}`;
+  // segs[0] is the start, segs[j] ends exactly at point j (so a prefix of segs = the trail up to point j)
+  const smoothSegs = p => {
+    const segs = [`M${p[0].x},${p[0].y}`];
     for (let i = 0; i < p.length - 1; i++) {
       const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
-      d += ` C${(p1.x + (p2.x - p0.x) / 6).toFixed(1)},${(p1.y + (p2.y - p0.y) / 6).toFixed(1)} ${(p2.x - (p3.x - p1.x) / 6).toFixed(1)},${(p2.y - (p3.y - p1.y) / 6).toFixed(1)} ${p2.x},${p2.y}`;
+      segs.push(` C${(p1.x + (p2.x - p0.x) / 6).toFixed(1)},${(p1.y + (p2.y - p0.y) / 6).toFixed(1)} ${(p2.x - (p3.x - p1.x) / 6).toFixed(1)},${(p2.y - (p3.y - p1.y) / 6).toFixed(1)} ${p2.x},${p2.y}`);
     }
-    return d;
+    return segs;
   };
   const hrefOf = s => s.letter ? '#letter' : '#stop/' + s.id;
 
@@ -108,19 +109,31 @@
 
   function buildMap(map) {
     const W = map.clientWidth, mobile = W < 560;
-    const gap = mobile ? 150 : 175, top = 120, n = stops.length;
-    const A = Math.min(W * (mobile ? .3 : .33), 240);
-    const WOB = [1, .5, .95, .3, .8, .62, 1, .4, .88, .55];
-    const pts = stops.map((s, i) => ({ x: Math.round(W / 2 + Math.sin(i * 1.3 + .5) * A * WOB[i % WOB.length]), y: top + i * gap }));
+    const gap = mobile ? 150 : 175, top = 190, n = stops.length;
+    const A = Math.min(W * (mobile ? .34 : .36), 260);
+    const WOB = [1, .55, .95, .4, .85, .65, 1, .45, .9, .6];
+    const pts = stops.map((s, i) => ({ x: Math.round(W / 2 + Math.sin(i * 1.7 + .5) * A * WOB[i % WOB.length]), y: top + i * gap }));
     const H = pts[n - 1].y + 140;
     map.style.height = H + 'px';
-    const trailPts = [{ x: Math.round(W / 2 - A * .5), y: 20 }, ...pts, { x: pts[n - 1].x, y: H - 10 }];
-    const d = smooth(trailPts);
+    // extra bends between stops so the trail meanders like a real path
+    const edge = mobile ? 34 : 50, clampX = x => Math.round(Math.max(edge, Math.min(W - edge, x)));
+    const trailPts = [{ x: clampX(W / 2 - A * .6), y: 90 }], mids = [];
+    pts.forEach((p, i) => {
+      if (i > 0) {
+        const q = pts[i - 1], dir = Math.sign(p.x - q.x) || 1;
+        const bend = (i % 2 ? 1 : -1) * dir * A * (.4 + .3 * WOB[(i + 3) % WOB.length]);
+        const m = { x: clampX((p.x + q.x) / 2 - bend), y: Math.round((p.y + q.y) / 2) };
+        trailPts.push(m); mids.push(m);
+      }
+      trailPts.push({ ...p, stop: i });
+    });
+    trailPts.push({ x: clampX(pts[n - 1].x + A * .4), y: H - 10 });
+    const segs = smoothSegs(trailPts), d = segs.join('');
 
     // decorations sit in the gaps, on the side away from the trail
     let deco = '';
     for (let i = 0; i < n - 1; i++) {
-      const mx = (pts[i].x + pts[i + 1].x) / 2, my = (pts[i].y + pts[i + 1].y) / 2;
+      const mx = mids[i].x, my = mids[i].y;
       const D = DECOS[i % DECOS.length], s = mobile ? .8 : 1;
       const x = mx > W / 2 ? Math.max(D.w * s / 2 + 4, W * .14) : Math.min(W - D.w * s / 2 - 4, W * .86);
       deco += `<div class="deco${D.sway ? ' sway' : ''}" style="left:${x}px;top:${my}px;width:${D.w * s}px;height:${D.h * s}px;--r:${((i * 37) % 14) - 7}deg">${D.html}</div>`;
@@ -128,12 +141,13 @@
 
     map.innerHTML = `
       <svg class="trail" viewBox="0 0 ${W} ${H}" aria-hidden="true">
-        <path d="${d}" fill="none" stroke="#1c5631" stroke-width="${mobile ? 40 : 46}" stroke-linecap="round" stroke-linejoin="round"/>
-        <path id="trail" d="${d}" fill="none" stroke="#f6e7b9" stroke-width="${mobile ? 33 : 39}" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="${d}" fill="none" stroke="#e2cb8a" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 22"/>
+        <path d="${d}" fill="none" stroke="rgba(39,122,63,.16)" stroke-width="${mobile ? 48 : 56}" stroke-linecap="round" stroke-linejoin="round"/>
+        <g id="tufts"></g><g id="stones"></g>
+        <path id="trail" d="${d}" fill="none" stroke="none"/>
+        <path id="measure" fill="none" stroke="none"/>
       </svg>
       ${deco}
-      <div class="sign" style="left:${Math.min(W - 80, trailPts[0].x + 100)}px;top:34px">our story starts here ✿</div>
+      <div class="sign" style="left:${Math.max(100, Math.min(W - 100, trailPts[0].x + 130))}px;top:76px">our story starts here ✿</div>
       ${stops.map((s, i) => `
         <a class="stop ${s.size} ${pts[i].x >= W / 2 ? 'lbl-left' : 'lbl-right'}${visited.has(s.id) ? ' visited' : ''}" href="${hrefOf(s)}" data-i="${i}" style="left:${pts[i].x}px;top:${pts[i].y}px">
           <span class="pad">${esc(s.icon)}</span>
@@ -142,16 +156,37 @@
       <div class="hero" id="hero"><span class="name">${esc(cfg.name)}</span><div class="flip">${HERO_SVG}</div></div>`;
 
     // where each stop sits along the trail
-    const trail = map.querySelector('#trail'), total = trail.getTotalLength();
-    const lens = []; let L = 0;
-    for (const p of pts) {
-      let best = L, bd = Infinity;
-      for (let l = L; l <= total; l += 3) {
-        const q = trail.getPointAtLength(l), dd = (q.x - p.x) ** 2 + (q.y - p.y) ** 2;
-        if (dd < bd) { bd = dd; best = l; } else if (dd > bd + 4e4) break;
+    const trail = map.querySelector('#trail'), total = trail.getTotalLength(), measure = map.querySelector('#measure');
+    const lens = [];
+    trailPts.forEach((tp, j) => {
+      if (tp.stop == null) return;
+      measure.setAttribute('d', segs.slice(0, j + 1).join(''));
+      lens[tp.stop] = measure.getTotalLength();
+    });
+
+    // lay the stepping stones (seeded, so the path looks the same every visit)
+    const rnd = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(42);
+    const step = mobile ? 30 : 34, off = mobile ? 7 : 9, big = mobile ? 10 : 12;
+    const STONE = ['#dcd6c8', '#cfc7b6', '#e6e1d5', '#c6bead', '#d6d0c0'];
+    let st = '', tu = '';
+    for (let l = 8, k = 0; l < total - 4; l += step * (.85 + rnd() * .3), k++) {
+      const p = trail.getPointAtLength(l), q = trail.getPointAtLength(Math.min(total, l + 2));
+      const ang = Math.atan2(q.y - p.y, q.x - p.x), nx = -Math.sin(ang), ny = Math.cos(ang);
+      const side = (k % 2 ? 1 : -1) * off * (.6 + rnd() * .6);
+      const x = p.x + nx * side, y = p.y + ny * side;
+      const rx = big + rnd() * 4, ry = rx * (.62 + rnd() * .2), rot = ang * 180 / Math.PI + (rnd() * 40 - 20);
+      st += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})"><ellipse rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${STONE[k % STONE.length]}" stroke="#1c5631" stroke-width="2.2"/><ellipse cx="${(-rx * .3).toFixed(1)}" cy="${(-ry * .35).toFixed(1)}" rx="${(rx * .35).toFixed(1)}" ry="${(ry * .22).toFixed(1)}" fill="#fff" opacity=".55"/></g>`;
+      if (rnd() < .3) { // grass tuft beside the path
+        const s2 = (rnd() < .5 ? -1 : 1) * (mobile ? 28 : 33), gx = p.x + nx * s2, gy = p.y + ny * s2;
+        tu += `<path d="M${(gx - 6).toFixed(1)} ${(gy + 4).toFixed(1)}l2-9 2 8 2-11 2 11 2-7 2 8" fill="none" stroke="#36a04b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
       }
-      lens.push(best); L = best;
+      if (rnd() < .14) { // pebble
+        const s3 = (rnd() < .5 ? -1 : 1) * (mobile ? 19 : 23);
+        st += `<circle cx="${(p.x + nx * s3).toFixed(1)}" cy="${(p.y + ny * s3).toFixed(1)}" r="${(2.5 + rnd() * 2).toFixed(1)}" fill="#cfc7b6" stroke="#1c5631" stroke-width="1.5"/>`;
+      }
     }
+    map.querySelector('#stones').innerHTML = st;
+    map.querySelector('#tufts').innerHTML = tu;
 
     const hero = map.querySelector('#hero');
     const lastI = stops.findIndex(s => s.id === store.get('lastStop', null));

@@ -26,7 +26,7 @@ window.App = window.App || {};
     stops: [
       {
         id: 'first-chat', size: 'big', icon: '💬',
-        date: null, // TODO: put the first chat date here, e.g. '2024-12-20'
+        date: '2024-12-10', // first Instagram chat, 7:30 pm
         title: 'where it all started',
         photos: [],
         note: `

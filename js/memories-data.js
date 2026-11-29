@@ -144,22 +144,24 @@ window.App = window.App || {};
         id: 'm3', size: 'small', icon: '3',
         date: '2025-07-02',
         title: '3rd monthsary',
-        subtitle: 'mahal na sangre',
+        subtitle: 'proud boyfriend here',
         photos: [],
         note: `
-          Sa mahal na sangre,
+          Hanggang ngayon proud parin talaga ako sayo. Gusto ko lng sabihin ulit kasi feeling ko hindi ko nasabi ng maayos nun.
 
-          Una sa lahat patawad po kung tinawanan kita nung sinabi mong magiging ganap na sangre ka na, akala ko kasi joke HAHAHAHA. Muntik na tuloy ako itapon sa mundo ng mga tao. Pero gaya ng sinabi ko nun (take 2 pa nga), sayo lang po ako mahal na sangre. Irl din.
+          Sabi mo nakapasok ka sa collab, lathalain parin syempre. Sabi ko pag nanalo kayo nasa labas na yung pic at name mo, sabi mo name nalang wag na pic. Bakit?? ang ganda mo kaya HAHAHAHA.
 
-          Hindi ka corny. Sabi mo hindi ka na mag jojoke, hindi ka na magiging oa, magiging nonchalant ka na daw. Wag po. Minsan hindi ko lng gets kasi iba tayo ng humor pero natatawa naman ako, promise.
+          Tapos yung presscon. 3 na ata natapos yung ginagawa mo, wala ka pang tulog, tapos sasabihin mo "tanggap ko na agad" kasi akala mo hindi ka makaka place. Sabi ko naniniwala ako sayo. Hindi ko lng sinabi yun para gumaan loob mo, naniniwala talaga ako.
 
-          Medyo hindi rin tayo okay nung mga araw na yun, alam ko dahil sakin. Pero sabi mo kahit ayaw mo, hindi mo kaya na hindi ako kausapin. Thank you dun, sobra.
+          Tapos nalaman ko nanalo ka sa indiv!!!! Hindi ko na maalala kung sino nagsabi sakin pero nalaman ko, and nung narinig ko yun sobrang proud ko. Gusto ko ipagsigawan na girlfriend ko yan, ang galing galing ng baby ko.
 
-          Tapos nakapasok ka pa sa collab, lathalain parin. Sabi ko pag nanalo kayo nasa labas na yung pic at name mo, sabi mo name nalang wag na pic. Bakit?? ang ganda mo kaya. Sabi ko ipagpe-pray kita na manalo ka.
+          Kaya sana maniwala ka na sa sarili mo. Nung mga panahon na yun hindi mo iniisip na deserve mo, pero deserve mo, and alam ko yun. Hindi tsamba yun, ikaw yun. Pinaghirapan mo yun kahit pagod ka na.
 
-          Kahit sabaw ka lagi nun at pagod, wag ka susuko ha, mag jajapan pa tayo. Tsaka ikaw nga pahinga ko eh, pag kausap kita narerest ako.
+          Tsaka medyo hindi rin tayo okay nung mga araw na yun, alam ko dahil sakin. Pero sabi mo kahit ayaw mo, hindi mo kaya na hindi ako kausapin. Thank you dun. And hindi ka corny ha, sabi mo hindi ka na mag jojoke, magiging nonchalant ka na daw. Wag po. Minsan iba lng talaga tayo ng humor pero natatawa naman ako, promise.
 
-          Yung tinapon mo sa mundo ng mga tao,
+          Next time na manalo ka ulit, ako na unang makakaalam ha, hindi na yung kung sino sino lng HAHAHAHA
+
+          Proud boyfriend mo,
           JO
         `,
       },

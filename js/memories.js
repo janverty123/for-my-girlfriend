@@ -21,12 +21,13 @@
     return `<span class="cal" aria-label="${dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}">
       <span class="mo">${dt.toLocaleDateString('en-US', { month: 'short' })}</span><span class="dy">${dt.getDate()}</span><span class="yr">${dt.getFullYear()}</span></span>`;
   };
-  // letters live in letters/<file>.txt; each is fetched once, then kept
+  // letters live in letters/<file>.txt; fetched fresh every time a letter is opened, so edits show
+  // without reloading the page. The last good copy is kept in case the network drops.
   const texts = {};
-  const loadText = file => texts[file] ??= fetch(`letters/${encodeURIComponent(file)}.txt`, { cache: 'no-cache' })
+  const loadText = file => fetch(`letters/${encodeURIComponent(file)}.txt`, { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(t => t.replace(/^﻿/, ''))
-    .catch(err => { delete texts[file]; throw err; });
+    .then(t => (texts[file] = t.replace(/^﻿/, '')))
+    .catch(err => { if (file in texts) return texts[file]; throw err; });
   const loadFail = file => `<p class="load-fail">couldn't open this letter (letters/${esc(file)}.txt). If you opened the file straight from a folder, use preview.cmd instead 💚</p>`;
   const shortDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'the beginning';
   const tilt = () => `--r:${rand(-3.5, 3.5).toFixed(1)}deg`;

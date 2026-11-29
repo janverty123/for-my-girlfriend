@@ -161,8 +161,7 @@ window.App = window.App || {};
 
           Next time na manalo ka ulit, ako na unang makakaalam ha, hindi na yung kung sino sino lng HAHAHAHA
 
-          Proud boyfriend mo,
-          JO
+          Your baba
         `,
       },
       {

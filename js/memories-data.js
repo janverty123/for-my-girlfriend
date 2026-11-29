@@ -83,7 +83,7 @@ window.App = window.App || {};
         id: 'm3', size: 'small', icon: '3',
         date: '2025-07-02',
         title: '3rd monthsary',
-        subtitle: 'proud boyfriend here',
+        subtitle: 'ang galing galing ng baby ko',
         photos: [],
         file: '2025-07-02-3rd-monthsary',
       },

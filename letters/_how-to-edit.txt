@@ -1,0 +1,24 @@
+HOW TO EDIT THE LETTERS
+=======================
+
+Each letter is its own .txt file here, named by date + title, so they're in the
+same order as the path.
+
+- Just open a file and type. Save it, and the site shows the new words.
+- A blank line = a new paragraph.
+- Don't rename a file unless you also change its `file:` name in js/memories-data.js.
+- Titles, subtitles, dates and photos are in js/memories-data.js.
+
+THE BIRTHDAY LETTER (2026-11-26-birthday-letter.txt) has a few extra rules:
+- The first paragraph is the greeting (e.g. "Babaaa ko,").
+- The last paragraph is the sign-off. Its last line is the signature.
+- A line like  [photo: prom-selfie-1]  on its own puts that photo between
+  paragraphs (photo names are the files in assets/photos/, without .jpg).
+
+EDITING ON GITHUB (works on your phone):
+open the file on github.com, tap the pencil, change it, tap "Commit changes".
+The site updates in about a minute.
+
+PREVIEW ON THE LAPTOP:
+double-click preview.cmd in the main folder (opening memories.html straight
+from the folder can't load these .txt files).

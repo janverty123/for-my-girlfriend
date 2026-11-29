@@ -189,7 +189,9 @@ body.mem { min-height: 100vh; }
 .cal .dy { font-family: 'Chewy', cursive; font-size: 34px; line-height: 1; color: var(--g700); padding-top: 4px; }
 .cal .yr { font-weight: 800; font-size: 11px; color: var(--g600); padding-bottom: 6px; }
 .paper.has-cal { margin-top: 34px; }
-.paper.has-cal > p:first-of-type { padding-right: 66px; }
+.paper.has-cal > p:first-of-type, .paper.has-cal > .note > p:first-child { padding-right: 66px; }
+.paper .loading { color: #9bb5a3; }
+.paper .load-fail { font-size: 15px; line-height: 26px; color: #a0636f; }
 .paper p:last-child { margin-bottom: 0; }
 .stop-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 

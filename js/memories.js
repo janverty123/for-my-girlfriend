@@ -2,7 +2,7 @@
  * Memories page: menu, the path, each stop's page, gallery, lightbox and the long letter.
  * Routes (the part after # in the address):
  *   #path  ·  #stop/<id>  ·  #gallery  ·  #letter
- * Content comes from js/memories-data.js.
+ * Content comes from js/memories-data.js; the letters themselves are letters/*.txt.
  */
 (() => {
   const { $, $$, rand, lerp } = App.utils;
@@ -21,6 +21,13 @@
     return `<span class="cal" aria-label="${dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}">
       <span class="mo">${dt.toLocaleDateString('en-US', { month: 'short' })}</span><span class="dy">${dt.getDate()}</span><span class="yr">${dt.getFullYear()}</span></span>`;
   };
+  // letters live in letters/<file>.txt; each is fetched once, then kept
+  const texts = {};
+  const loadText = file => texts[file] ??= fetch(`letters/${encodeURIComponent(file)}.txt`, { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => t.replace(/^﻿/, ''))
+    .catch(err => { delete texts[file]; throw err; });
+  const loadFail = file => `<p class="load-fail">couldn't open this letter (letters/${esc(file)}.txt). If you opened the file straight from a folder, use preview.cmd instead 💚</p>`;
   const shortDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'the beginning';
   const tilt = () => `--r:${rand(-3.5, 3.5).toFixed(1)}deg`;
   const store = {
@@ -302,13 +309,18 @@
         <h1 class="title-big">${esc(s.title)}</h1>
         ${s.subtitle ? `<p class="sub">${esc(s.subtitle)}</p>` : ''}
         ${s.photos.length ? photoGrid(s.photos, 'stop') : ''}
-        <div class="paper${s.date ? ' has-cal' : ''}">${calTag(s.date)}${paras(s.note).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+        <div class="paper${s.date ? ' has-cal' : ''}">${calTag(s.date)}<div class="note"><p class="loading">…</p></div></div>
         <nav class="stop-nav">
           ${prev ? `<a class="chip-btn" href="${prev.letter ? '#letter' : '#stop/' + prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}
           ${next ? `<a class="chip-btn pink" href="${next.letter ? '#letter' : '#stop/' + next.id}">${esc(next.title)} →</a>` : ''}
         </nav>
       </article>`;
     if (firstTime) setTimeout(() => s.size === 'big' ? celebrate(22) : burstTop(), 250);
+    const box = $('.note', view);
+    if (!s.file) return box.remove();
+    loadText(s.file)
+      .then(t => { box.innerHTML = paras(t).map(p => `<p>${esc(p)}</p>`).join(''); })
+      .catch(() => { box.innerHTML = loadFail(s.file); });
   }
 
   function renderGallery() {
@@ -325,6 +337,21 @@
       </div>`;
   }
 
+  // the long letter's .txt: first paragraph = greeting, last paragraph = sign-off
+  // (its last line is the signature), [photo: name] on its own = a photo
+  function letterHTML(text) {
+    const blocks = text.trim().split(/\n\s*\n/).map(b => b.trim());
+    const greeting = blocks.length > 2 ? blocks.shift().replace(/\s*\n\s*/g, ' ') : '';
+    const end = blocks.length > 1 ? blocks.pop().split('\n').map(l => l.trim()).filter(Boolean) : [];
+    const signature = end.pop() || '', signoff = end.join(' ');
+    return `${greeting ? `<p class="greeting reveal">${esc(greeting)}</p>` : ''}
+      ${blocks.map(b => b.replace(/\s*\n\s*/g, ' ')).map(p => {
+        const m = p.match(/^\[photo:\s*([\w-]+)\s*\]$/i);
+        return m ? `<figure class="reveal"><img src="assets/photos/${m[1]}.jpg" alt="" loading="lazy"></figure>` : `<p class="reveal">${esc(p)}</p>`;
+      }).join('')}
+      ${signature ? `<p class="signoff reveal">${signoff ? esc(signoff) + '<br>' : ''}<span class="sig">${esc(signature)}</span></p>` : ''}`;
+  }
+
   function renderLetter() {
     const L = data.letter;
     markVisited('birthday'); store.set('lastStop', 'birthday');
@@ -337,14 +364,7 @@
           <span class="tap">tap the seal 💌</span>
         </button>
         <div id="letterBody" hidden>
-          <div class="paper letter-paper">
-            <p class="greeting reveal">${esc(L.greeting)}</p>
-            ${paras(L.body).map(p => {
-              const m = p.match(/^\[photo:\s*([\w-]+)\s*\]$/);
-              return m ? `<figure class="reveal"><img src="assets/photos/${m[1]}.jpg" alt="" loading="lazy"></figure>` : `<p class="reveal">${esc(p)}</p>`;
-            }).join('')}
-            <p class="signoff reveal">${esc(L.signoff)}<br><span class="sig">${esc(L.signature)}</span></p>
-          </div>
+          <div class="paper letter-paper"><p class="loading">…</p></div>
           <button type="button" class="cake" id="cake" aria-label="Blow out the candles">
             <svg viewBox="0 0 120 110">
               <g class="flame"><path d="M40 22c-5-6 0-12 0-16 4 5 7 9 0 16z" fill="#ffb347" stroke="#1c5631" stroke-width="1.5"/></g>
@@ -361,10 +381,15 @@
           <div class="letter-end"><a class="chip-btn" href="#path">↺ walk our path again</a><a class="chip-btn pink" href="#gallery">📷 see all our photos</a></div>
         </div>
       </div>`;
-    $('#envelope').addEventListener('click', e => {
+    const paper = $('.letter-paper', view);
+    const ready = loadText(L.file)
+      .then(t => { paper.innerHTML = letterHTML(t); })
+      .catch(() => { paper.innerHTML = loadFail(L.file); });
+    $('#envelope').addEventListener('click', async e => {
       e.currentTarget.remove();
       $('#letterBody').hidden = false;
       celebrate(40);
+      await ready;
       const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('shown'); io.unobserve(en.target); } }), { threshold: .15 });
       $$('.reveal', view).forEach(el => reduce ? el.classList.add('shown') : io.observe(el));
     });
@@ -434,6 +459,8 @@
   }
   addEventListener('hashchange', route);
   route();
+  // fetch the rest of the letters in the background so each stop opens instantly
+  setTimeout(() => [...stops.map(s => s.file), data.letter.file].forEach(f => f && loadText(f).catch(() => {})), 1500);
 
   /* ---------- blanket drifts a little with the pointer ---------- */
   const blanket = $('#blanket'), B = { x: 0, y: 0 };
